@@ -1,0 +1,15 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+
+# Trained model - keep locally, host separately
+distilbert_fake_news_model/
+
+# Mac files
+.DS_Store
