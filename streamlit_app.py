@@ -59,6 +59,11 @@ st.markdown("""
     font-family: 'Inter', sans-serif;
 }
 
+header[data-testid="stHeader"],
+div[data-testid="stToolbar"] {
+    background: var(--bg);
+}
+
 .block-container {
     max-width: 1180px;
     padding-top: 2.1rem;
@@ -66,8 +71,8 @@ st.markdown("""
 }
 
 section[data-testid="stSidebar"] {
-    background: #ffffff;
-    border-right: 1px solid var(--border);
+    background: #fbfcfe;
+    border-right: 1px solid #e3eaf2;
 }
 
 section[data-testid="stSidebar"] > div {
@@ -78,16 +83,39 @@ section[data-testid="stSidebar"] .block-container {
     padding-top: 1rem;
 }
 
-section[data-testid="stSidebar"] [data-testid="stRadio"] label {
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] strong,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h1,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h3,
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"],
+section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {
+    color: #26364b !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+    color: #687a91 !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stRadio"] label,
+section[data-testid="stSidebar"] [data-testid="stRadio"] label p {
     border-radius: 9px;
-    padding: 0.55rem 0.7rem;
-    color: #647084;
+    color: #46566b !important;
     font-weight: 500;
 }
 
-section[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
-    background: var(--blue-soft);
-    color: #2368d8;
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked),
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) p {
+    background: #edf4ff;
+    color: #2368d8 !important;
+}
+
+section[data-testid="stSidebar"] input[type="radio"] {
+    accent-color: #3478f6;
+}
+
+section[data-testid="stSidebar"] hr {
+    border-color: #e3eaf2;
 }
 
 section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] {
@@ -179,6 +207,34 @@ div[data-testid="stMetric"] [data-testid="stMetricValue"] {
     border-radius: 14px;
     padding: 20px;
     height: 100%;
+}
+
+.sidebar-details {
+    margin-top: 1.15rem;
+    padding: 14px;
+    border: 1px solid #e1e9f2;
+    border-radius: 12px;
+    background: #f3f7fc;
+}
+
+.sidebar-details-title {
+    color: #6a7c92;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.sidebar-detail {
+    color: #24364e;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 9px 0 0;
+}
+
+.sidebar-detail span {
+    color: #6a7c92;
 }
 
 .step-card {
@@ -361,10 +417,15 @@ def predict_news(title, article_text):
 # SIDEBAR
 # ==========================================
 
-st.sidebar.title("🛡️ TruthGuard")
+st.sidebar.markdown(
+    '<h2 style="color:#183153 !important; margin-bottom:0;">🛡️ TruthGuard</h2>',
+    unsafe_allow_html=True
+)
 
-st.sidebar.caption(
-    "AI-Powered Misinformation Detection"
+st.sidebar.markdown(
+    '<div style="color:#687a91; font-size:13px; margin-top:5px;">'
+    'AI-Powered Misinformation Detection</div>',
+    unsafe_allow_html=True
 )
 
 page = st.sidebar.radio(
@@ -378,12 +439,17 @@ page = st.sidebar.radio(
     ]
 )
 
-st.sidebar.divider()
-
-st.sidebar.write("**Project Information**")
-st.sidebar.write("Model: DistilBERT")
-st.sidebar.write("Dataset: BuzzFeed")
-st.sidebar.write("Device:", str(DEVICE).upper())
+st.sidebar.markdown(
+    f"""
+    <div class="sidebar-details">
+        <div class="sidebar-details-title">Project information</div>
+        <div class="sidebar-detail"><span>Model</span><br>DistilBERT</div>
+        <div class="sidebar-detail"><span>Dataset</span><br>BuzzFeed News</div>
+        <div class="sidebar-detail"><span>Compute</span><br>{str(DEVICE).upper()}</div>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
 
 
 # ==========================================
@@ -460,31 +526,35 @@ if page == "Dashboard":
                 ]
             })
 
-            fig, ax = plt.subplots(figsize=(7.2, 3.2))
+            fig, ax = plt.subplots(figsize=(7.2, 3.2), layout="constrained")
             fig.patch.set_alpha(0)
             ax.set_facecolor("none")
             bars = ax.bar(
                 ["FAKE", "REAL"],
                 distribution["Articles"],
-                width=0.58,
-                color=["#dc5a67", "#16a085"]
+                width=0.52,
+                color=["#d85c6b", "#169b83"],
+                zorder=3
             )
-            ax.spines[["top", "right", "left"]].set_visible(False)
+            for spine in ("top", "right", "left"):
+                ax.spines[spine].set_visible(False)
             ax.spines["bottom"].set_color("#dfe5ee")
-            ax.tick_params(axis="x", colors="#4d596b")
-            ax.tick_params(axis="y", colors="#929cad")
-            ax.grid(axis="y", color="#edf1f6", linewidth=0.8)
+            ax.tick_params(axis="x", colors="#344256", length=0, pad=9)
+            ax.tick_params(axis="y", colors="#77849a", length=0, pad=8)
+            ax.grid(axis="y", color="#e9eef5", linewidth=0.8, zorder=0)
             ax.set_axisbelow(True)
+            ax.set_ylim(0, max(fake_count, real_count, 1) * 1.18)
+            ax.set_ylabel("Articles", color="#77849a", labelpad=10)
             for bar in bars:
                 ax.text(
                     bar.get_x() + bar.get_width() / 2,
-                    bar.get_height() + max(fake_count, real_count) * 0.02,
-                    f"{int(bar.get_height())}",
+                    bar.get_height() + max(fake_count, real_count, 1) * 0.025,
+                    f"{int(bar.get_height()):,}",
                     ha="center",
                     va="bottom",
-                    fontsize=10,
+                    fontsize=11,
                     fontweight="bold",
-                    color="#4d596b"
+                    color="#344256"
                 )
             st.pyplot(fig, clear_figure=True)
 
