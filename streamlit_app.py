@@ -3,7 +3,6 @@ import streamlit as st
 import pandas as pd
 import torch
 import matplotlib.pyplot as plt
-
 from pathlib import Path
 from datetime import datetime
 from transformers import (
@@ -11,314 +10,28 @@ from transformers import (
     AutoModelForSequenceClassification
 )
 
-# ==========================================
-# CONFIGURATION
-# ==========================================
-
-BASE_DIR = Path(__file__).resolve().parent
-
-MODEL_PATH = BASE_DIR / "distilbert_fake_news_model"
-DATA_PATH = BASE_DIR / "cleaned_buzzfeed.csv"
-COMPARISON_PATH = BASE_DIR / "fair_model_comparison.csv"
-
-MAX_LENGTH = 256
+# =====================================================
+# 1. PAGE CONFIGURATION
+# =====================================================
 
 st.set_page_config(
-    page_title="TruthGuard | Misinformation Detection",
+    page_title="TruthGuard AI | Fake News Detection",
     page_icon="🛡️",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-# ==========================================
-# CUSTOM CSS
-# ==========================================
+BASE_DIR = Path(__file__).resolve().parent
 
-st.markdown("""
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Sans:wght@600;700&display=swap');
+DATA_PATH = BASE_DIR / "cleaned_buzzfeed.csv"
 
-:root {
-    --bg: #f4f7fb;
-    --surface: #ffffff;
-    --surface-soft: #f8fafc;
-    --border: #e6ebf2;
-    --text: #172033;
-    --muted: #68748a;
-    --navy: #183153;
-    --blue: #3478f6;
-    --blue-soft: #edf4ff;
-    --teal: #16a085;
-    --red: #dc5a67;
-    --red-soft: #fff1f2;
-}
+MODEL_REPO = "Atulbhatt07/truthguard-distilbert"
 
-.stApp {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-}
+MAX_LENGTH = 256
 
-header[data-testid="stHeader"],
-div[data-testid="stToolbar"] {
-    background: var(--bg);
-}
-
-.block-container {
-    max-width: 1180px;
-    padding-top: 2.1rem;
-    padding-bottom: 3rem;
-}
-
-section[data-testid="stSidebar"] {
-    background: #fbfcfe;
-    border-right: 1px solid #e3eaf2;
-}
-
-section[data-testid="stSidebar"] > div {
-    padding-top: 1.25rem;
-}
-
-section[data-testid="stSidebar"] .block-container {
-    padding-top: 1rem;
-}
-
-section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
-section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] strong,
-section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h1,
-section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2,
-section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h3,
-section[data-testid="stSidebar"] [data-testid="stCaptionContainer"],
-section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {
-    color: #26364b !important;
-}
-
-section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
-    color: #687a91 !important;
-}
-
-section[data-testid="stSidebar"] [data-testid="stRadio"] label,
-section[data-testid="stSidebar"] [data-testid="stRadio"] label p {
-    border-radius: 9px;
-    color: #46566b !important;
-    font-weight: 500;
-}
-
-section[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked),
-section[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) p {
-    background: #edf4ff;
-    color: #2368d8 !important;
-}
-
-section[data-testid="stSidebar"] input[type="radio"] {
-    accent-color: #3478f6;
-}
-
-section[data-testid="stSidebar"] hr {
-    border-color: #e3eaf2;
-}
-
-section[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] {
-    gap: 0.2rem;
-}
-
-div[data-testid="stMetric"] {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 17px 18px;
-    box-shadow: 0 4px 14px rgba(25, 42, 70, 0.035);
-}
-
-div[data-testid="stMetric"] label {
-    color: var(--muted);
-    font-size: 0.82rem;
-    font-weight: 600;
-}
-
-div[data-testid="stMetric"] [data-testid="stMetricValue"] {
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-}
-
-.stButton > button {
-    border: 0;
-    border-radius: 9px;
-    height: 46px;
-    font-weight: 700;
-    box-shadow: 0 5px 14px rgba(52, 120, 246, 0.16);
-}
-
-.stDownloadButton > button {
-    border-radius: 9px;
-    border: 1px solid var(--border);
-    background: #fff;
-    color: var(--navy);
-    font-weight: 600;
-}
-
-.hero {
-    position: relative;
-    overflow: hidden;
-    min-height: 210px;
-    padding: 38px 42px;
-    border-radius: 18px;
-    background:
-        radial-gradient(circle at 88% 20%, rgba(126, 173, 255, 0.32), transparent 23%),
-        linear-gradient(125deg, #183153 0%, #254b74 58%, #3478a8 100%);
-    color: #ffffff;
-    margin-bottom: 20px;
-    box-shadow: 0 16px 34px rgba(24, 49, 83, 0.13);
-}
-
-.hero h1 {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 38px;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    margin: 0 0 10px 0;
-}
-
-.hero p {
-    max-width: 650px;
-    color: #dceaff;
-    font-size: 16px;
-    line-height: 1.6;
-    margin: 3px 0;
-}
-
-.hero-badge {
-    display: inline-block;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 999px;
-    padding: 6px 10px;
-    margin-bottom: 14px;
-    color: #eef5ff;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-}
-
-.section-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px;
-    height: 100%;
-}
-
-.sidebar-details {
-    margin-top: 1.15rem;
-    padding: 14px;
-    border: 1px solid #e1e9f2;
-    border-radius: 12px;
-    background: #f3f7fc;
-}
-
-.sidebar-details-title {
-    color: #6a7c92;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.09em;
-    margin-bottom: 12px;
-    text-transform: uppercase;
-}
-
-.sidebar-detail {
-    color: #24364e;
-    font-size: 13px;
-    line-height: 1.5;
-    margin: 9px 0 0;
-}
-
-.sidebar-detail span {
-    color: #6a7c92;
-}
-
-.step-card {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px;
-    min-height: 145px;
-}
-
-.step-number {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    background: var(--blue-soft);
-    color: var(--blue);
-    font-weight: 800;
-    margin-bottom: 12px;
-}
-
-.step-card h3 {
-    font-size: 16px;
-    margin: 0 0 7px 0;
-}
-
-.step-card p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.55;
-    margin: 0;
-}
-
-.result-card {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 22px;
-}
-
-.fake-result {
-    border-left: 4px solid var(--red);
-}
-
-.real-result {
-    border-left: 4px solid var(--teal);
-}
-
-.result-card h2 {
-    margin: 0;
-    font-size: 23px;
-}
-
-.result-card p {
-    color: var(--muted);
-    margin: 7px 0 0 0;
-}
-
-[data-testid="stDataFrame"], [data-testid="stDataEditor"] {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-}
-
-h1, h2, h3 {
-    color: var(--text);
-}
-
-[data-testid="stCaptionContainer"] {
-    color: var(--muted);
-}
-
-#MainMenu, footer {
-    visibility: hidden;
-}
-</style>
-""", unsafe_allow_html=True)
-
-
-# ==========================================
-# DEVICE SELECTION
-# ==========================================
+# =====================================================
+# 2. DEVICE CONFIGURATION
+# =====================================================
 
 if torch.backends.mps.is_available():
     DEVICE = torch.device("mps")
@@ -328,19 +41,19 @@ else:
     DEVICE = torch.device("cpu")
 
 
-# ==========================================
-# LOAD MODEL
-# ==========================================
+# =====================================================
+# 3. LOAD MODEL FROM HUGGING FACE
+# =====================================================
 
 @st.cache_resource
 def load_model():
 
     tokenizer = AutoTokenizer.from_pretrained(
-        str(MODEL_PATH)
+        MODEL_REPO
     )
 
     model = AutoModelForSequenceClassification.from_pretrained(
-        str(MODEL_PATH)
+        MODEL_REPO
     )
 
     model.to(DEVICE)
@@ -349,9 +62,9 @@ def load_model():
     return tokenizer, model
 
 
-# ==========================================
-# LOAD DATASET
-# ==========================================
+# =====================================================
+# 4. LOAD DATASET
+# =====================================================
 
 @st.cache_data
 def load_dataset():
@@ -362,25 +75,22 @@ def load_dataset():
     return pd.DataFrame()
 
 
-# ==========================================
-# PREDICTION FUNCTION
-# ==========================================
+# =====================================================
+# 5. PREDICTION FUNCTION
+# =====================================================
 
-def predict_news(title, article_text):
+def predict_news(headline, article_text):
 
     tokenizer, model = load_model()
 
-    combined_text = (title + " " + article_text).strip()
-
-    if not combined_text:
-        raise ValueError("Please enter a news title or article.")
+    combined_text = headline.strip() + " " + article_text.strip()
 
     inputs = tokenizer(
         combined_text,
+        return_tensors="pt",
         truncation=True,
-        padding="max_length",
-        max_length=MAX_LENGTH,
-        return_tensors="pt"
+        padding=True,
+        max_length=MAX_LENGTH
     )
 
     inputs = {
@@ -388,7 +98,7 @@ def predict_news(title, article_text):
         for key, value in inputs.items()
     }
 
-    with torch.no_grad():
+    with torch.inference_mode():
 
         outputs = model(**inputs)
 
@@ -397,39 +107,74 @@ def predict_news(title, article_text):
             dim=1
         )[0]
 
-    predicted_id = int(
-        torch.argmax(probabilities).item()
-    )
+    real_score = probabilities[0].item() * 100
+    fake_score = probabilities[1].item() * 100
 
-    labels = {
-        0: "REAL",
-        1: "FAKE"
-    }
+    predicted_class = torch.argmax(probabilities).item()
 
-    return {
-        "prediction": labels[predicted_id],
-        "real_score": float(probabilities[0].item()),
-        "fake_score": float(probabilities[1].item())
-    }
+    if predicted_class == 0:
+        prediction = "REAL"
+    else:
+        prediction = "FAKE"
+
+    return prediction, real_score, fake_score
 
 
-# ==========================================
-# SIDEBAR
-# ==========================================
+# =====================================================
+# 6. CUSTOM CSS
+# =====================================================
 
-st.sidebar.markdown(
-    '<h2 style="color:#183153 !important; margin-bottom:0;">🛡️ TruthGuard</h2>',
-    unsafe_allow_html=True
-)
+st.markdown("""
+<style>
 
-st.sidebar.markdown(
-    '<div style="color:#687a91; font-size:13px; margin-top:5px;">'
-    'AI-Powered Misinformation Detection</div>',
-    unsafe_allow_html=True
-)
+.main {
+    background-color: #0e1117;
+}
+
+.main-title {
+    font-size: 38px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.subtitle {
+    font-size: 17px;
+    color: #aab2c0;
+}
+
+.metric-card {
+    background-color: #1c2333;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #30394b;
+}
+
+.metric-value {
+    font-size: 30px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.metric-label {
+    color: #aab2c0;
+    font-size: 14px;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+
+# =====================================================
+# 7. SIDEBAR NAVIGATION
+# =====================================================
+
+st.sidebar.title("🛡️ TruthGuard AI")
+
+st.sidebar.caption("AI-Powered Misinformation Detection")
 
 page = st.sidebar.radio(
-    "NAVIGATION",
+    "Navigation",
     [
         "Dashboard",
         "Detect News",
@@ -439,594 +184,382 @@ page = st.sidebar.radio(
     ]
 )
 
-st.sidebar.markdown(
-    f"""
-    <div class="sidebar-details">
-        <div class="sidebar-details-title">Project information</div>
-        <div class="sidebar-detail"><span>Model</span><br>DistilBERT</div>
-        <div class="sidebar-detail"><span>Dataset</span><br>BuzzFeed News</div>
-        <div class="sidebar-detail"><span>Compute</span><br>{str(DEVICE).upper()}</div>
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+st.sidebar.divider()
+
+st.sidebar.write("**Model:** DistilBERT")
+st.sidebar.write("**Dataset:** BuzzFeed")
+st.sidebar.write(f"**Device:** {DEVICE.type.upper()}")
 
 
-# ==========================================
-# LOAD DATA
-# ==========================================
-
-df = load_dataset()
-
-
-# ==========================================
-# DASHBOARD PAGE
-# ==========================================
+# =====================================================
+# 8. DASHBOARD
+# =====================================================
 
 if page == "Dashboard":
 
-    st.markdown("""
-    <div class="hero">
-        <div class="hero-badge">AI News Analysis</div>
-        <h1>TruthGuard AI</h1>
-        <p>Detect misleading news patterns with transformer-based analysis.</p>
-        <p>Explore the BuzzFeed dataset, compare model performance, and test new articles.</p>
-    </div>
-    """, unsafe_allow_html=True)
+    st.markdown(
+        '<div class="main-title">TruthGuard AI Dashboard</div>',
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
+        '<div class="subtitle">Early Detection of Misinformation '
+        'Using Artificial Intelligence</div>',
+        unsafe_allow_html=True
+    )
+
+    st.divider()
+
+    df = load_dataset()
 
     if not df.empty:
 
         total_articles = len(df)
 
-        fake_count = (
-            df["label"].astype(str).str.upper() == "FAKE"
-        ).sum()
-
-        real_count = (
-            df["label"].astype(str).str.upper() == "REAL"
-        ).sum()
-
-        col1, col2, col3, col4 = st.columns(4)
-
-        col1.metric(
-            "Total Articles",
-            total_articles,
-            help="Rows in the cleaned BuzzFeed dataset"
+        label_column = next(
+            (
+                col for col in df.columns
+                if col.lower() in ["label", "class", "target"]
+            ),
+            None
         )
 
-        col2.metric(
-            "Fake Articles",
-            int(fake_count),
-            "%.1f%%" % (fake_count / total_articles * 100 if total_articles else 0)
-        )
+        if label_column:
+            labels = df[label_column].astype(str).str.upper()
 
-        col3.metric(
-            "Real Articles",
-            int(real_count),
-            "%.1f%%" % (real_count / total_articles * 100 if total_articles else 0)
-        )
+            fake_count = labels.isin(
+                ["FAKE", "1", "FALSE"]
+            ).sum()
 
-        col4.metric(
-            "Detection Model",
-            "DistilBERT",
-            "Transformer"
-        )
-
-        st.write("")
-        left, right = st.columns([1.35, 1], gap="large")
-
-        with left:
-            st.markdown("### Dataset Distribution")
-
-            distribution = pd.DataFrame({
-                "Category": ["FAKE", "REAL"],
-                "Articles": [
-                    int(fake_count),
-                    int(real_count)
-                ]
-            })
-
-            fig, ax = plt.subplots(figsize=(7.2, 3.2), layout="constrained")
-            fig.patch.set_alpha(0)
-            ax.set_facecolor("none")
-            bars = ax.bar(
-                ["FAKE", "REAL"],
-                distribution["Articles"],
-                width=0.52,
-                color=["#d85c6b", "#169b83"],
-                zorder=3
-            )
-            for spine in ("top", "right", "left"):
-                ax.spines[spine].set_visible(False)
-            ax.spines["bottom"].set_color("#dfe5ee")
-            ax.tick_params(axis="x", colors="#344256", length=0, pad=9)
-            ax.tick_params(axis="y", colors="#77849a", length=0, pad=8)
-            ax.grid(axis="y", color="#e9eef5", linewidth=0.8, zorder=0)
-            ax.set_axisbelow(True)
-            ax.set_ylim(0, max(fake_count, real_count, 1) * 1.18)
-            ax.set_ylabel("Articles", color="#77849a", labelpad=10)
-            for bar in bars:
-                ax.text(
-                    bar.get_x() + bar.get_width() / 2,
-                    bar.get_height() + max(fake_count, real_count, 1) * 0.025,
-                    f"{int(bar.get_height()):,}",
-                    ha="center",
-                    va="bottom",
-                    fontsize=11,
-                    fontweight="bold",
-                    color="#344256"
-                )
-            st.pyplot(fig, clear_figure=True)
-
-        with right:
-            st.markdown("### Dataset Snapshot")
-            st.markdown(
-                f"""
-                <div class="section-card">
-                    <p><strong>Source</strong><br>BuzzFeed News</p>
-                    <p><strong>Coverage</strong><br>{total_articles} cleaned records</p>
-                    <p><strong>Classes</strong><br>FAKE and REAL</p>
-                    <p><strong>Classifier</strong><br>DistilBERT transformer</p>
-                </div>
-                """,
-                unsafe_allow_html=True
-            )
+            real_count = labels.isin(
+                ["REAL", "0", "TRUE"]
+            ).sum()
+        else:
+            fake_count = 0
+            real_count = 0
 
     else:
+        total_articles = 0
+        fake_count = 0
+        real_count = 0
 
-        st.warning(
-            "Dataset not found. Place cleaned_buzzfeed.csv "
-            "in the project folder."
-        )
+    col1, col2, col3 = st.columns(3)
 
-    st.markdown("### How TruthGuard Works")
-    c1, c2, c3 = st.columns(3, gap="large")
-    c1.markdown(
-        '<div class="step-card"><div class="step-number">1</div>'
-        '<h3>Input news</h3><p>Paste a headline and article text for analysis.</p></div>',
-        unsafe_allow_html=True
+    with col1:
+        st.metric("Total Articles", total_articles)
+
+    with col2:
+        st.metric("Real Articles", real_count)
+
+    with col3:
+        st.metric("Fake Articles", fake_count)
+
+    st.divider()
+
+    st.subheader("Project Overview")
+
+    st.write("""
+    TruthGuard AI is an AI-based misinformation detection system
+    designed to classify news articles as REAL or FAKE.
+
+    It uses a fine-tuned DistilBERT transformer model to analyze
+    the textual content of news articles and generate predictions.
+    """)
+
+    st.info(
+        "Use the Detect News section to analyze a headline and article."
     )
-    c2.markdown(
-        '<div class="step-card"><div class="step-number">2</div>'
-        '<h3>Run AI analysis</h3><p>DistilBERT examines the text and calculates class probabilities.</p></div>',
-        unsafe_allow_html=True
-    )
-    c3.markdown(
-        '<div class="step-card"><div class="step-number">3</div>'
-        '<h3>Review result</h3><p>Compare REAL and FAKE scores, then verify claims independently.</p></div>',
-        unsafe_allow_html=True
-    )
 
 
-# ==========================================
-# NEWS DETECTION PAGE
-# ==========================================
+# =====================================================
+# 9. DETECT NEWS
+# =====================================================
 
 elif page == "Detect News":
 
-    st.markdown("## Misinformation Detection")
-    st.caption("Use text-based AI assessment to identify potentially misleading news patterns.")
+    st.title("🔍 Fake News Detection")
 
-    input_col, result_col = st.columns([1.15, 0.85], gap="large")
+    st.write(
+        "Enter a news headline and article to analyze its authenticity."
+    )
 
-    with input_col:
-        st.markdown('<div class="section-card">', unsafe_allow_html=True)
-        title = st.text_input(
-            "News Headline",
-            placeholder="Enter the news headline..."
-        )
-        article_text = st.text_area(
-            "News Article",
-            height=280,
-            placeholder="Paste the complete news article here..."
-        )
-        analyze = st.button(
-            "Analyze news",
-            type="primary",
-            use_container_width=True
-        )
-        st.markdown("</div>", unsafe_allow_html=True)
+    headline = st.text_input(
+        "News Headline",
+        placeholder="Enter the news headline..."
+    )
 
-    with result_col:
-        st.markdown(
-            '<div class="section-card"><strong>Assessment panel</strong>'
-            '<p style="color:#68748a; margin-top:8px;">Results will appear here after analysis.</p></div>',
-            unsafe_allow_html=True
-        )
+    article_text = st.text_area(
+        "News Article",
+        placeholder="Paste the complete news article here...",
+        height=220
+    )
 
-    if analyze:
+    if st.button("Analyze News", type="primary", width="stretch"):
 
-        if not title.strip() and not article_text.strip():
+        if not headline.strip() or not article_text.strip():
 
-            st.error("Please enter a headline or article.")
+            st.warning(
+                "Please enter both the headline and article text."
+            )
 
         else:
 
-            with st.spinner("Analyzing news using DistilBERT..."):
+            with st.spinner(
+                "Analyzing news using DistilBERT..."
+            ):
 
                 try:
 
-                    result = predict_news(
-                        title,
+                    prediction, real_score, fake_score = predict_news(
+                        headline,
                         article_text
                     )
 
                     st.divider()
 
-                    if result["prediction"] == "FAKE":
-                        st.markdown(
-                            '<div class="result-card fake-result">'
-                            '<h2>FAKE NEWS</h2>'
-                            '<p>Model assessment indicates potentially misleading content.</p>'
-                            '</div>',
-                            unsafe_allow_html=True
-                        )
+                    st.subheader("Prediction Result")
+
+                    if prediction == "REAL":
+
+                        st.success("Prediction: REAL NEWS")
+
                     else:
-                        st.markdown(
-                            '<div class="result-card real-result">'
-                            '<h2>REAL NEWS</h2>'
-                            '<p>Model assessment indicates the content resembles the REAL class.</p>'
-                            '</div>',
-                            unsafe_allow_html=True
-                        )
+
+                        st.error("Prediction: FAKE NEWS")
 
                     col1, col2 = st.columns(2)
 
-                    col1.metric(
-                        "REAL Score",
-                        f"{result['real_score'] * 100:.2f}%"
-                    )
+                    with col1:
+                        st.metric(
+                            "Real Score",
+                            f"{real_score:.2f}%"
+                        )
 
-                    col2.metric(
-                        "FAKE Score",
-                        f"{result['fake_score'] * 100:.2f}%"
-                    )
+                    with col2:
+                        st.metric(
+                            "Fake Score",
+                            f"{fake_score:.2f}%"
+                        )
 
-                    probability_df = pd.DataFrame({
+                    results = pd.DataFrame({
                         "Category": ["REAL", "FAKE"],
-                        "Score": [
-                            result["real_score"] * 100,
-                            result["fake_score"] * 100
-                        ]
+                        "Score": [real_score, fake_score]
                     })
 
-                    st.subheader("Prediction Score")
-
                     st.bar_chart(
-                        probability_df.set_index("Category")
+                        results.set_index("Category"),
+                        y="Score",
+                        width="stretch"
                     )
 
-                    # Save prediction history
+                    st.caption(
+                        "These scores represent the model's output, "
+                        "not independent fact-checking or proof of truth."
+                    )
+
                     if "history" not in st.session_state:
                         st.session_state.history = []
 
                     st.session_state.history.append({
-                        "Time": datetime.now().strftime(
+                        "Headline": headline,
+                        "Prediction": prediction,
+                        "Real Score": round(real_score, 2),
+                        "Fake Score": round(fake_score, 2),
+                        "Date": datetime.now().strftime(
                             "%Y-%m-%d %H:%M:%S"
-                        ),
-                        "Headline": title,
-                        "Prediction": result["prediction"],
-                        "REAL Score": round(
-                            result["real_score"] * 100, 2
-                        ),
-                        "FAKE Score": round(
-                            result["fake_score"] * 100, 2
                         )
                     })
 
-                    st.warning(
-                        "This is an AI model assessment, not "
-                        "independent fact-checking. Verify claims "
-                        "using reliable sources."
-                    )
-
-                except Exception as error:
+                except Exception as e:
 
                     st.error(
-                        f"Prediction failed: {error}"
+                        f"Prediction failed: {str(e)}"
                     )
 
-    # Prediction history
-    if "history" in st.session_state and st.session_state.history:
 
-        st.divider()
-
-        st.subheader("Recent Prediction History")
-
-        history_df = pd.DataFrame(
-            st.session_state.history
-        )
-
-        st.dataframe(
-            history_df.iloc[::-1],
-            use_container_width=True,
-            hide_index=True
-        )
-
-        csv_data = history_df.to_csv(
-            index=False
-        ).encode("utf-8")
-
-        st.download_button(
-            "Download Prediction History",
-            data=csv_data,
-            file_name="prediction_history.csv",
-            mime="text/csv"
-        )
-
-
-# ==========================================
-# DATASET EXPLORER
-# ==========================================
+# =====================================================
+# 10. DATASET EXPLORER
+# =====================================================
 
 elif page == "Dataset Explorer":
 
     st.title("📊 Dataset Explorer")
 
+    df = load_dataset()
+
     if df.empty:
 
-        st.error("Dataset file not found.")
+        st.warning(
+            "Dataset file cleaned_buzzfeed.csv was not found. "
+            "Please add it to the project folder."
+        )
 
     else:
 
-        st.write(
-            "Explore the BuzzFeed dataset used in this project."
-        )
+        st.success("Dataset loaded successfully!")
+
+        st.subheader("Dataset Information")
 
         col1, col2 = st.columns(2)
 
-        col1.metric(
-            "Total Rows",
-            len(df)
-        )
+        with col1:
+            st.metric("Total Rows", df.shape[0])
 
-        col2.metric(
-            "Total Columns",
-            len(df.columns)
-        )
+        with col2:
+            st.metric("Total Columns", df.shape[1])
 
         st.subheader("Dataset Preview")
 
         st.dataframe(
             df.head(20),
-            use_container_width=True
+            width="stretch"
         )
 
-        st.subheader("Filter by Label")
+        st.subheader("Dataset Statistics")
 
-        if "label" in df.columns:
-
-            labels = sorted(
-                df["label"].dropna().astype(str).unique()
-            )
-
-            selected_label = st.selectbox(
-                "Choose category",
-                ["ALL"] + labels
-            )
-
-            if selected_label == "ALL":
-                filtered_df = df
-            else:
-                filtered_df = df[
-                    df["label"].astype(str) == selected_label
-                ]
-
-            st.dataframe(
-                filtered_df,
-                use_container_width=True
-            )
+        st.write(df.describe(include="all"))
 
         st.subheader("Missing Values")
 
         missing = df.isnull().sum()
 
-        missing_df = pd.DataFrame({
-            "Column": missing.index,
-            "Missing Values": missing.values
-        })
-
         st.dataframe(
-            missing_df,
-            use_container_width=True,
-            hide_index=True
+            missing.rename("Missing Values"),
+            width="stretch"
         )
 
-        csv_data = df.to_csv(
-            index=False
-        ).encode("utf-8")
+        st.subheader("Download Dataset")
 
         st.download_button(
-            "Download Dataset",
-            data=csv_data,
-            file_name="buzzfeed_dataset.csv",
-            mime="text/csv"
+            label="Download CSV",
+            data=df.to_csv(index=False).encode("utf-8"),
+            file_name="cleaned_buzzfeed.csv",
+            mime="text/csv",
+            width="stretch"
         )
 
 
-# ==========================================
-# MODEL PERFORMANCE
-# ==========================================
+# =====================================================
+# 11. MODEL PERFORMANCE
+# =====================================================
 
 elif page == "Model Performance":
 
-    st.markdown("## Model Performance")
+    st.title("📈 Model Performance")
 
     st.write(
-        "Preliminary evaluation results from the "
-        "same 36-article test set."
+        "Performance results from the project's recorded test evaluation."
     )
 
-    st.caption(
-        "These are the previously recorded fair-comparison "
-        "results, not a fresh evaluation performed by this page."
+    st.warning(
+        "These are the previously recorded evaluation results, "
+        "not a live evaluation of the deployed model."
     )
 
-    if COMPARISON_PATH.exists():
-        performance = pd.read_csv(COMPARISON_PATH)
-        performance = performance.assign(
-            Accuracy=performance["Accuracy"] * 100,
-            **{
-                "Macro F1": performance["Macro F1"] * 100,
-                "ROC-AUC": performance["ROC-AUC"] * 100
-            }
-        )
-    else:
-        performance = pd.DataFrame({
-            "Model": ["Random Forest", "DistilBERT"],
-            "Accuracy": [69.44, 72.22],
-            "Macro F1": [69.23, 71.43],
-            "ROC-AUC": [77.01, 81.48]
-        })
+    col1, col2, col3 = st.columns(3)
 
-    metric1, metric2, metric3 = st.columns(3)
-    bert = performance.loc[
-        performance["Model"].astype(str).str.contains("Distil", case=False, na=False)
-    ].iloc[0] if (performance["Model"].astype(str).str.contains("Distil", case=False, na=False).any()) else performance.iloc[-1]
-    metric1.metric("DistilBERT Accuracy", f"{bert['Accuracy']:.2f}%")
-    metric2.metric("Macro F1", f"{bert['Macro F1']:.2f}%")
-    metric3.metric("ROC-AUC", f"{bert['ROC-AUC']:.2f}%")
+    with col1:
+        st.metric("DistilBERT Accuracy", "72.22%")
 
-    chart_col, table_col = st.columns([1.35, 0.65], gap="large")
-    with chart_col:
-        st.markdown("### Metric Comparison")
-        fig, ax = plt.subplots(figsize=(7.5, 3.8))
-        metric_names = ["Accuracy", "Macro F1", "ROC-AUC"]
-        x = range(len(performance))
-        width = 0.22
-        offsets = [-width, 0, width]
-        colors = ["#3478f6", "#16a085", "#7c6ee6"]
-        for i, (metric_name, offset, color) in enumerate(zip(metric_names, offsets, colors)):
-            values = performance[metric_name]
-            ax.bar(
-                [position + offset for position in x],
-                values,
-                width=width,
-                label=metric_name,
-                color=color
-            )
-        ax.set_xticks(list(x), performance["Model"])
-        ax.set_ylim(0, 100)
-        ax.spines[["top", "right", "left"]].set_visible(False)
-        ax.spines["bottom"].set_color("#dfe5ee")
-        ax.grid(axis="y", color="#edf1f6", linewidth=0.8)
-        ax.set_axisbelow(True)
-        ax.tick_params(colors="#68748a")
-        ax.legend(frameon=False, ncol=3, loc="upper left")
-        st.pyplot(fig, clear_figure=True)
+    with col2:
+        st.metric("Macro F1 Score", "71.43%")
 
-    with table_col:
-        st.markdown("### Recorded Results")
-        st.dataframe(
-            performance,
-            use_container_width=True,
-            hide_index=True
-        )
-
-    st.info(
-        "DistilBERT scored slightly higher in this preliminary "
-        "comparison. The test set contains only 36 articles, "
-        "so this difference is not conclusive."
-    )
+    with col3:
+        st.metric("ROC-AUC", "0.8148")
 
     st.divider()
 
-    st.subheader("Model Evaluation Visualizations")
+    st.subheader("Model Comparison")
 
-    roc_path = BASE_DIR / "roc_curve.png"
-    shap_path = BASE_DIR / "shap_summary.png"
+    comparison = pd.DataFrame({
+        "Model": ["DistilBERT", "Random Forest"],
+        "Accuracy": [72.22, 69.44],
+        "Macro F1": [71.43, 69.23],
+        "ROC-AUC": [81.48, 77.01]
+    })
 
-    if roc_path.exists():
+    st.dataframe(
+        comparison,
+        hide_index=True,
+        width="stretch"
+    )
 
-        st.write("Random Forest ROC Curve")
+    st.subheader("Accuracy Comparison")
 
-        st.image(
-            str(roc_path),
-            use_container_width=True
-        )
+    chart_data = comparison.set_index("Model")[["Accuracy"]]
 
-    if shap_path.exists():
+    st.bar_chart(
+        chart_data,
+        width="stretch"
+    )
 
-        st.write("Random Forest SHAP Summary")
+    st.subheader("Evaluation Details")
 
-        st.image(
-            str(shap_path),
-            use_container_width=True
-        )
-
-    if not roc_path.exists() and not shap_path.exists():
-
-        st.warning(
-            "ROC and SHAP image files were not found."
-        )
+    st.write("""
+    - Dataset: BuzzFeed Fake and Real News
+    - DistilBERT test accuracy: 72.22%
+    - DistilBERT macro F1: 71.43%
+    - DistilBERT ROC-AUC: 0.8148
+    - Random Forest test accuracy: 69.44%
+    - Test set size: 36 articles
+    """)
 
 
-# ==========================================
-# ABOUT PROJECT
-# ==========================================
+# =====================================================
+# 12. ABOUT PROJECT
+# =====================================================
 
 elif page == "About Project":
 
     st.title("ℹ️ About TruthGuard AI")
 
-    st.markdown("""
-    ## Early Detection of Misinformation
+    st.subheader("Project Title")
 
-    TruthGuard is an academic machine learning project
-    designed to analyze news content and identify patterns
-    associated with misinformation.
+    st.write(
+        "Early Detection of Misinformation Using Machine Learning"
+    )
 
-    ### Technologies Used
+    st.subheader("Objective")
 
-    - Python
-    - Pandas and NumPy
-    - Scikit-learn
-    - PyTorch
-    - Hugging Face Transformers
-    - DistilBERT
-    - Streamlit
-    - Matplotlib
+    st.write("""
+    The objective of TruthGuard AI is to develop an intelligent
+    system that analyzes news text and identifies potentially
+    misleading or fake news articles.
+    """)
 
-    ### Machine Learning Models
+    st.subheader("Technologies Used")
 
-    - Logistic Regression
-    - Naive Bayes
-    - Support Vector Machine
-    - Random Forest
-    - DistilBERT
+    technologies = [
+        "Python",
+        "Streamlit",
+        "PyTorch",
+        "Hugging Face Transformers",
+        "DistilBERT",
+        "Pandas",
+        "Matplotlib",
+        "BuzzFeed Fake News Dataset"
+    ]
 
-    ### Dataset
+    for technology in technologies:
+        st.write(f"• {technology}")
 
-    BuzzFeed Fake and Real News Dataset.
+    st.subheader("Model Information")
 
-    ### Important Limitation
+    st.write("Model: Fine-tuned DistilBERT")
+    st.write(f"Hugging Face Repository: {MODEL_REPO}")
+    st.write(f"Maximum Input Length: {MAX_LENGTH} tokens")
 
-    The current application performs text-based classification.
-    It does not independently verify news claims or establish
-    when misinformation first appeared.
+    st.subheader("Important Limitation")
 
-    Genuine early-detection evaluation requires a defined
-    observation time and information available before that
-    prediction time.
+    st.write("""
+    This application performs text-based REAL/FAKE classification.
+    It does not independently verify claims against trusted sources,
+    and it does not establish when misinformation first appeared
+    on social media.
     """)
 
     st.divider()
 
-    st.success(
+    st.caption(
         "TruthGuard AI | Academic Machine Learning Project"
     )
-
-
-# ==========================================
-# FOOTER
-# ==========================================
-
-st.sidebar.divider()
-
-st.sidebar.caption(
-    "TruthGuard AI | Academic Project"
-)
-
-st.sidebar.caption(
-    "Predictions are not verified fact-checks."
-)
