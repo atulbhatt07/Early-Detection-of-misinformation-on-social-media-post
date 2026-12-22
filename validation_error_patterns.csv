@@ -1,0 +1,63 @@
+source_row,title,actual_label_id,actual_label,word_count,title_predicted,title_real_pct,title_fake_pct,title_confidence_pct,title_correct,first256_predicted,first256_real_pct,first256_fake_pct,first256_confidence_pct,first256_correct,chunk_predicted,chunk_real_pct,chunk_fake_pct,chunk_confidence_pct,chunk_correct,number_of_methods_correct,number_of_methods_wrong,methods_misclassifying,all_three_wrong,all_three_correct,methods_disagree,max_confidence_pct,any_wrong_high_confidence,article_preview
+126,How to watch the first presidential debate,0,REAL,149,FAKE,46.01,53.99,53.99,False,REAL,86.11,13.89,86.11,True,REAL,86.11,13.89,86.11,True,2,1,Title only,False,False,True,86.11,False,"How to watch the first presidential debate Story highlights Monday night marks the first of three debates
+
+This is how you can watch it
+
+Washington (CNN) Hillary Clinton and Donald Trump will take the stage Monday night for the first presidential debate, due to be broadcast live most everywhere.
+
+It's one of the most anticipated political events of"
+59,Donald Trump Goes Off The Deep End–May Be Unfit For Debate ‹ Opposition Report,1,FAKE,360,REAL,52.28,47.72,52.28,False,FAKE,16.16,83.84,83.84,True,FAKE,17.47,82.53,82.53,True,2,1,Title only,False,False,True,83.84,False,"Donald Trump Goes Off The Deep End–May Be Unfit For Debate ‹ Opposition Report 
+
+Posted by Frank Wilkenmeyer on 25 Sep 2016
+
+How can you tell when a man is so far gone that he’s obviously not fit to stand on a stage for 90 minutes? That opinion would likely differ from psychologist to psychologist, but certainly there are warning signs.
+
+Donald Tru"
+149,US: ISIS did not use mustard agent in base attack,0,REAL,244,FAKE,31.4,68.6,68.6,False,REAL,61.11,38.89,61.11,True,FAKE,49.07,50.93,50.93,False,1,2,Title only; Full article chunks,False,False,True,68.6,False,"US: ISIS did not use mustard agent in base attack Story highlights A final lab test of ISIS weapon fired on US troops tested negative for mustard agent
+
+US forces were fired on last week by ISIS, initial tests showed a chemical weapon was used
+
+Washington (CNN) The American-led military coalition against ISIS said Tuesday that a final laboratory te"
+167,Details Emerge About NYC Bomb Suspect Ahmad Khan Rahami,0,REAL,653,FAKE,35.46,64.54,64.54,False,FAKE,39.88,60.12,60.12,False,FAKE,41.21,58.79,58.79,False,0,3,Title only; First 256 tokens; Full article chunks,True,False,False,64.54,False,"Details Emerge About NYC Bomb Suspect Ahmad Khan Rahami As police today captured the man wanted for questioning in connection to a series of explosive devices in New York City and New Jersey, new information about him has begun to emerge.
+
+The man, Ahmad Khan Rahami, 28, was born in 1988 in Afghanistan and is a naturalized U.S. citizen, according t"
+83,Cavuto Just Exposed Lester Holt's Lies During Debate,1,FAKE,387,REAL,51.62,48.38,51.62,False,REAL,74.64,25.36,74.64,False,REAL,66.06,33.94,66.06,False,0,3,Title only; First 256 tokens; Full article chunks,True,False,False,74.64,False,"Cavuto Just Exposed Lester Holt's Lies During Debate Advertisement - story continues below
+
+The first presidential debate between Democrat nominee Hillary Clinton and Republican rival Donald Trump was fully of fiery exchanges between the two candidates, as well as several questionable moments.
+
+NBC’s Lester Holt, the moderator for the debate, start"
+5,Obama Pushes One World Government,1,FAKE,202,REAL,79.29,20.71,79.29,False,REAL,95.34,4.66,95.34,False,REAL,95.34,4.66,95.34,False,0,3,Title only; First 256 tokens; Full article chunks,True,False,False,95.34,True,"Obama Pushes One World Government When President Obama spoke at the United Nations he espoused the One World Government. He speaks of globalization in the fondest of terms: As if it is the do-all be-all for all the problems in the world. Also in the speech he referred to “true democracy.” If that is what he is for, then God help us.
+
+As Written By "
+1,Charity: Clinton Foundation Distributed “Watered-Down” AIDS Drugs to Sub-Saharan Africa – Eagle Rising,1,FAKE,1361,REAL,53.76,46.24,53.76,False,FAKE,41.8,58.2,58.2,True,FAKE,29.79,70.21,70.21,True,2,1,Title only,False,False,True,70.21,False,"Charity: Clinton Foundation Distributed “Watered-Down” AIDS Drugs to Sub-Saharan Africa – Eagle Rising Former President Bill Clinton and his Clinton Health Access Initiative (CHAI) distributed “watered-down” HIV/AIDs drugs to patients in sub-Saharan Africa, and “likely increased” the risks of morbidity and mortality, according to a draft congressio"
+177,Is Donald Trump qualified to be president?,0,REAL,2156,REAL,58.57,41.43,58.57,True,FAKE,29.81,70.19,70.19,False,FAKE,33.54,66.46,66.46,False,1,2,First 256 tokens; Full article chunks,False,False,True,70.19,False,"Is Donald Trump qualified to be president? Off Message Is Donald Trump qualified to be president? In the most pivotal moment of 2016, these are the questions he must answer.
+
+H.L. Mencken declared there was only one way to look at a politician — “down.”
+
+Likewise, there’s really only one way to look at the first presidential debate on Monday: as th"
+100,Anthony Weiner Under Federal Investigation for Alleged Sexting With a Minor,0,REAL,125,REAL,54.52,45.48,54.52,True,FAKE,43.15,56.85,56.85,False,FAKE,43.15,56.85,56.85,False,1,2,First 256 tokens; Full article chunks,False,False,True,56.85,False,"Anthony Weiner Under Federal Investigation for Alleged Sexting With a Minor The U.S. Attorney’s Office in Manhattan is investigating Anthony Weiner’s alleged sexting with a minor, according to two officials briefed on the case.
+
+An inquiry was opened, although no formal complaint has been filed. Federal officials have issued a subpoena for Weiner’s"
+136,Debate Commission STUNS Journalists By Siding With Trump: Fact Checking Is Out Of Bounds (VIDEO),0,REAL,704,REAL,72.74,27.26,72.74,True,FAKE,30.0,70.0,70.0,False,FAKE,41.98,58.02,58.02,False,1,2,First 256 tokens; Full article chunks,False,False,True,72.74,False,"Debate Commission STUNS Journalists By Siding With Trump: Fact Checking Is Out Of Bounds (VIDEO) 
+
+16505 SHARES SHARES FacebookTwitter GooglePinterestDiggLinkedin Reddit Stumbleupon PrintDeliciousPocketTumblr
+
+Former Senator Daniel Patrick Moynihan once said “Everyone is entitled to his own opinion, but not his own facts.” To which the head of the "
+163,Donald Trump Jr. Just Pinned A Tweet So Stupid It Will Make Your Eyes Bleed ‹ Opposition Report,0,REAL,535,FAKE,39.53,60.47,60.47,False,FAKE,11.74,88.26,88.26,False,FAKE,12.41,87.59,87.59,False,0,3,Title only; First 256 tokens; Full article chunks,True,False,False,88.26,True,"Donald Trump Jr. Just Pinned A Tweet So Stupid It Will Make Your Eyes Bleed ‹ Opposition Report 
+
+Posted by Frank Wilkenmeyer on 19 Sep 2016
+
+Donald Trump Jr. Is quite possibly the dumbest person ever to take to social media. In the very least, it’s a tossup between him and little brother Eric, who just yesterday made a fool of himself with his chi"
+49,Hillary Thought She Won The Debate. Didn’t Expect This To Happen To Prove Her Wrong.,1,FAKE,296,FAKE,38.56,61.44,61.44,True,REAL,68.91,31.09,68.91,False,FAKE,49.67,50.33,50.33,True,2,1,First 256 tokens,False,False,True,68.91,False,"Hillary Thought She Won The Debate. Didn’t Expect This To Happen To Prove Her Wrong. Oh Hillary, when will you learn? You never count your chickens before they’re hatched. Also, don’t say you’ve won when you clearly didn’t.
+
+The polls are in from last night’s debate. At first glance they do not look good for Donald Trump. According to focus groups "
+166,Pence gives no specifics on why Trump Foundation story is inaccurate,0,REAL,272,FAKE,48.97,51.03,51.03,False,REAL,95.87,4.13,95.87,True,REAL,95.12,4.88,95.12,True,2,1,Title only,False,False,True,95.87,False,"Pence gives no specifics on why Trump Foundation story is inaccurate Pence gives no specifics on why Trump Foundation story is inaccurate
+
+When it comes to the Trump campaign's allegations of ""inaccuracies and omissions"" against a Washington Post story, running mate Mike Pence struggled late Tuesday night to account for specific examples.
+
+Appearin"
+172,The Mystery of Trump’s Man in Moscow: Carter Page,0,REAL,5468,REAL,56.37,43.63,56.37,True,FAKE,19.74,80.26,80.26,False,FAKE,26.59,73.41,73.41,False,1,2,First 256 tokens; Full article chunks,False,False,True,80.26,True,"The Mystery of Trump’s Man in Moscow: Carter Page In March, in a bold “Oh yeah?” moment during an interview with the Washington Post’s editorial board, Donald Trump took the paper’s dare and revealed, then and there, his very short list of foreign policy advisers. There were just five, though he said, “I have quite a few more.” The list was a head-"
+112,I Was RFK’s Speechwriter. Now I’m Voting for Trump. Here’s Why.,0,REAL,3411,FAKE,32.4,67.6,67.6,False,FAKE,42.15,57.85,57.85,False,FAKE,25.21,74.79,74.79,False,0,3,Title only; First 256 tokens; Full article chunks,True,False,False,74.79,False,"I Was RFK’s Speechwriter. Now I’m Voting for Trump. Here’s Why. I was a Democrat all my life. I came to Washington to serve President John Kennedy and Attorney General Robert Kennedy. When the president was murdered and his brother struck off on his own, I joined his Senate campaign and staff as his legislative assistant and speechwriter, until his"
+174,Obama’s team isn’t laughing at Trump anymore,0,REAL,1120,REAL,59.46,40.54,59.46,True,FAKE,36.51,63.49,63.49,False,REAL,66.18,33.82,66.18,True,2,1,First 256 tokens,False,False,True,66.18,False,"Obama’s team isn’t laughing at Trump anymore 2016 Obama’s team isn’t laughing at Trump anymore The president’s aides worry the Republican represents more of America than a fringe.
+
+Obamaworld laughed as it watched Donald Trump’s hostile takeover of the GOP. After eight years of Republican opposition, inconsistent policy demands and racialized hate "

@@ -1,0 +1,135 @@
+source_row,title,actual_label_id,actual_label,word_count,title_predicted,title_real_pct,title_fake_pct,title_confidence_pct,title_correct,first256_predicted,first256_real_pct,first256_fake_pct,first256_confidence_pct,first256_correct,chunk_predicted,chunk_real_pct,chunk_fake_pct,chunk_confidence_pct,chunk_correct,number_of_methods_correct,number_of_methods_wrong,methods_misclassifying,all_three_wrong,all_three_correct,methods_disagree,max_confidence_pct,any_wrong_high_confidence,article_preview
+126,How to watch the first presidential debate,0,REAL,149,FAKE,46.01,53.99,53.99,False,REAL,86.11,13.89,86.11,True,REAL,86.11,13.89,86.11,True,2,1,Title only,False,False,True,86.11,False,"How to watch the first presidential debate Story highlights Monday night marks the first of three debates
+
+This is how you can watch it
+
+Washington (CNN) Hillary Clinton and Donald Trump will take the stage Monday night for the first presidential debate, due to be broadcast live most everywhere.
+
+It's one of the most anticipated political events of"
+59,Donald Trump Goes Off The Deep End–May Be Unfit For Debate ‹ Opposition Report,1,FAKE,360,REAL,52.28,47.72,52.28,False,FAKE,16.16,83.84,83.84,True,FAKE,17.47,82.53,82.53,True,2,1,Title only,False,False,True,83.84,False,"Donald Trump Goes Off The Deep End–May Be Unfit For Debate ‹ Opposition Report 
+
+Posted by Frank Wilkenmeyer on 25 Sep 2016
+
+How can you tell when a man is so far gone that he’s obviously not fit to stand on a stage for 90 minutes? That opinion would likely differ from psychologist to psychologist, but certainly there are warning signs.
+
+Donald Tru"
+149,US: ISIS did not use mustard agent in base attack,0,REAL,244,FAKE,31.4,68.6,68.6,False,REAL,61.11,38.89,61.11,True,FAKE,49.07,50.93,50.93,False,1,2,Title only; Full article chunks,False,False,True,68.6,False,"US: ISIS did not use mustard agent in base attack Story highlights A final lab test of ISIS weapon fired on US troops tested negative for mustard agent
+
+US forces were fired on last week by ISIS, initial tests showed a chemical weapon was used
+
+Washington (CNN) The American-led military coalition against ISIS said Tuesday that a final laboratory te"
+167,Details Emerge About NYC Bomb Suspect Ahmad Khan Rahami,0,REAL,653,FAKE,35.46,64.54,64.54,False,FAKE,39.88,60.12,60.12,False,FAKE,41.21,58.79,58.79,False,0,3,Title only; First 256 tokens; Full article chunks,True,False,False,64.54,False,"Details Emerge About NYC Bomb Suspect Ahmad Khan Rahami As police today captured the man wanted for questioning in connection to a series of explosive devices in New York City and New Jersey, new information about him has begun to emerge.
+
+The man, Ahmad Khan Rahami, 28, was born in 1988 in Afghanistan and is a naturalized U.S. citizen, according t"
+66,Michelle Obama NOT Leaving The White House – Hillary Clinton Has Terrifying New Role For Her!?!?,1,FAKE,523,FAKE,48.35,51.65,51.65,True,FAKE,13.0,87.0,87.0,True,FAKE,15.34,84.66,84.66,True,3,0,None,False,True,False,87.0,False,"Michelle Obama NOT Leaving The White House – Hillary Clinton Has Terrifying New Role For Her!?!? Michelle Obama NOT Leaving The White House – Hillary Clinton Has Terrifying New Role For Her!?!?
+
+The idea that I might have to spend the next 4 years continuing to cover the Obamas is actually making me a little ill. I was done with them after the firs"
+19,"“If You Can’t Run Your Own House, You Certainly Can’t Run the White House” – Eagle Rising",1,FAKE,818,FAKE,46.31,53.69,53.69,True,FAKE,12.81,87.19,87.19,True,FAKE,22.04,77.96,77.96,True,3,0,None,False,True,False,87.19,False,"“If You Can’t Run Your Own House, You Certainly Can’t Run the White House” – Eagle Rising A Daisy of a Rerun
+
+I am of an age which includes probably the first major political distortion in Presidential campaigning. That being the TV advertisement of an innocent little girl, sitting in a field picking daisy petals one by one, while a mushroom cloud "
+83,Cavuto Just Exposed Lester Holt's Lies During Debate,1,FAKE,387,REAL,51.62,48.38,51.62,False,REAL,74.64,25.36,74.64,False,REAL,66.06,33.94,66.06,False,0,3,Title only; First 256 tokens; Full article chunks,True,False,False,74.64,False,"Cavuto Just Exposed Lester Holt's Lies During Debate Advertisement - story continues below
+
+The first presidential debate between Democrat nominee Hillary Clinton and Republican rival Donald Trump was fully of fiery exchanges between the two candidates, as well as several questionable moments.
+
+NBC’s Lester Holt, the moderator for the debate, start"
+94,Young Girl's Emotional Council Speech Laments 'Shame' of Fatal Charlotte Shooting,0,REAL,500,REAL,55.11,44.89,55.11,True,REAL,63.58,36.42,63.58,True,REAL,52.01,47.99,52.01,True,3,0,None,False,True,False,63.58,False,"Young Girl's Emotional Council Speech Laments 'Shame' of Fatal Charlotte Shooting Peaceful protesters crowded Charlotte's first city council meeting since the cop shooting of Keith Lamont Scott, with over 50 people speaking out against police violence.
+
+But none of them stood out Monday quite as much as a young girl.
+
+Zianna Oliphant, her hair done"
+5,Obama Pushes One World Government,1,FAKE,202,REAL,79.29,20.71,79.29,False,REAL,95.34,4.66,95.34,False,REAL,95.34,4.66,95.34,False,0,3,Title only; First 256 tokens; Full article chunks,True,False,False,95.34,True,"Obama Pushes One World Government When President Obama spoke at the United Nations he espoused the One World Government. He speaks of globalization in the fondest of terms: As if it is the do-all be-all for all the problems in the world. Also in the speech he referred to “true democracy.” If that is what he is for, then God help us.
+
+As Written By "
+1,Charity: Clinton Foundation Distributed “Watered-Down” AIDS Drugs to Sub-Saharan Africa – Eagle Rising,1,FAKE,1361,REAL,53.76,46.24,53.76,False,FAKE,41.8,58.2,58.2,True,FAKE,29.79,70.21,70.21,True,2,1,Title only,False,False,True,70.21,False,"Charity: Clinton Foundation Distributed “Watered-Down” AIDS Drugs to Sub-Saharan Africa – Eagle Rising Former President Bill Clinton and his Clinton Health Access Initiative (CHAI) distributed “watered-down” HIV/AIDs drugs to patients in sub-Saharan Africa, and “likely increased” the risks of morbidity and mortality, according to a draft congressio"
+177,Is Donald Trump qualified to be president?,0,REAL,2156,REAL,58.57,41.43,58.57,True,FAKE,29.81,70.19,70.19,False,FAKE,33.54,66.46,66.46,False,1,2,First 256 tokens; Full article chunks,False,False,True,70.19,False,"Is Donald Trump qualified to be president? Off Message Is Donald Trump qualified to be president? In the most pivotal moment of 2016, these are the questions he must answer.
+
+H.L. Mencken declared there was only one way to look at a politician — “down.”
+
+Likewise, there’s really only one way to look at the first presidential debate on Monday: as th"
+100,Anthony Weiner Under Federal Investigation for Alleged Sexting With a Minor,0,REAL,125,REAL,54.52,45.48,54.52,True,FAKE,43.15,56.85,56.85,False,FAKE,43.15,56.85,56.85,False,1,2,First 256 tokens; Full article chunks,False,False,True,56.85,False,"Anthony Weiner Under Federal Investigation for Alleged Sexting With a Minor The U.S. Attorney’s Office in Manhattan is investigating Anthony Weiner’s alleged sexting with a minor, according to two officials briefed on the case.
+
+An inquiry was opened, although no formal complaint has been filed. Federal officials have issued a subpoena for Weiner’s"
+136,Debate Commission STUNS Journalists By Siding With Trump: Fact Checking Is Out Of Bounds (VIDEO),0,REAL,704,REAL,72.74,27.26,72.74,True,FAKE,30.0,70.0,70.0,False,FAKE,41.98,58.02,58.02,False,1,2,First 256 tokens; Full article chunks,False,False,True,72.74,False,"Debate Commission STUNS Journalists By Siding With Trump: Fact Checking Is Out Of Bounds (VIDEO) 
+
+16505 SHARES SHARES FacebookTwitter GooglePinterestDiggLinkedin Reddit Stumbleupon PrintDeliciousPocketTumblr
+
+Former Senator Daniel Patrick Moynihan once said “Everyone is entitled to his own opinion, but not his own facts.” To which the head of the "
+114,Sacramento mayor punches pie thrower,0,REAL,178,REAL,67.76,32.24,67.76,True,REAL,74.04,25.96,74.04,True,REAL,74.04,25.96,74.04,True,3,0,None,False,True,False,74.04,False,"Sacramento mayor punches pie thrower Story highlights A protester pied Sacramento's mayor in the face at a charity event Wednesday
+
+The two scuffled afterward, and the protester was taken to a hospital for stitches
+
+(CNN) Kevin Johnson -- the NBA star-turned-Sacramento mayor -- was pied in the face by a man at a charity dinner Wednesday night at th"
+153,Donald Trump's rise puts Ted Cruz in a bind,0,REAL,270,REAL,74.59,25.41,74.59,True,REAL,96.73,3.27,96.73,True,REAL,95.9,4.1,95.9,True,3,0,None,False,True,False,96.73,False,"Donald Trump's rise puts Ted Cruz in a bind Story highlights Ted Cruz refused to endorse Trump earlier this year, but is under pressure to change his mind now
+
+Cruz could face a primary challenge in 2018 from a fellow Republican
+
+Washington (CNN) Rep. Trent Franks backed Ted Cruz during the GOP presidential primary, but he now has a message for the"
+163,Donald Trump Jr. Just Pinned A Tweet So Stupid It Will Make Your Eyes Bleed ‹ Opposition Report,0,REAL,535,FAKE,39.53,60.47,60.47,False,FAKE,11.74,88.26,88.26,False,FAKE,12.41,87.59,87.59,False,0,3,Title only; First 256 tokens; Full article chunks,True,False,False,88.26,True,"Donald Trump Jr. Just Pinned A Tweet So Stupid It Will Make Your Eyes Bleed ‹ Opposition Report 
+
+Posted by Frank Wilkenmeyer on 19 Sep 2016
+
+Donald Trump Jr. Is quite possibly the dumbest person ever to take to social media. In the very least, it’s a tossup between him and little brother Eric, who just yesterday made a fool of himself with his chi"
+131,Obama in NYC: 'We all have a role to play' in terror fight after suspected bombings,0,REAL,305,REAL,88.88,11.12,88.88,True,REAL,95.78,4.22,95.78,True,REAL,83.55,16.45,83.55,True,3,0,None,False,True,False,95.78,False,"Obama in NYC: 'We all have a role to play' in terror fight after suspected bombings Story highlights Obams reaffirms US commitment to fighting ISIS
+
+Obama praised the response from citizens in New York and New Jersey
+
+New York (CNN) President Barack Obama worked to calm Americans' jitters Monday after a series of attempts at mass violence, suggesti"
+47,The Pope Flat Out Called Fox News Type Journalism ‘Terrorism’,1,FAKE,387,FAKE,45.27,54.73,54.73,True,FAKE,12.76,87.24,87.24,True,FAKE,13.46,86.54,86.54,True,3,0,None,False,True,False,87.24,False,"The Pope Flat Out Called Fox News Type Journalism ‘Terrorism’ Someone had to say it. Okay, liberals have been saying it for years. Fox News (and increasingly, the other news channels) have been promoting fear for so long that they have become the terrorists. Pope Francis agrees. Channeling Franklin Delano Roosevelt’s infamous line, “we have nothing"
+55,Surgeon General warns: Drinking every time Trump lies during debate could result in acute alcohol poisoning,1,FAKE,373,FAKE,43.68,56.32,56.32,True,FAKE,33.75,66.25,66.25,True,FAKE,31.08,68.92,68.92,True,3,0,None,False,True,False,68.92,False,"Surgeon General warns: Drinking every time Trump lies during debate could result in acute alcohol poisoning Many individuals tuned into the 90-minute commercial-free debate on CNN and many of them turned the event into a drinking game, as Americans often do. However, the US Surgeon General warns that playing a game involving drinking each time Dona"
+49,Hillary Thought She Won The Debate. Didn’t Expect This To Happen To Prove Her Wrong.,1,FAKE,296,FAKE,38.56,61.44,61.44,True,REAL,68.91,31.09,68.91,False,FAKE,49.67,50.33,50.33,True,2,1,First 256 tokens,False,False,True,68.91,False,"Hillary Thought She Won The Debate. Didn’t Expect This To Happen To Prove Her Wrong. Oh Hillary, when will you learn? You never count your chickens before they’re hatched. Also, don’t say you’ve won when you clearly didn’t.
+
+The polls are in from last night’s debate. At first glance they do not look good for Donald Trump. According to focus groups "
+41,Federal Agents Make Massive Discovery at Southern Border… ISIS Is Here ⋆ Freedom Daily,1,FAKE,387,FAKE,24.86,75.14,75.14,True,FAKE,12.64,87.36,87.36,True,FAKE,21.26,78.74,78.74,True,3,0,None,False,True,False,87.36,False,"Federal Agents Make Massive Discovery at Southern Border… ISIS Is Here ⋆ Freedom Daily 2.8k SHARES Facebook Twitter
+
+A border wall isn’t just to keep out illegal immigrants – it acts as a national security measure. China didn’t build their great wall to keep out immigrants, they built it to keep out foreign invaders.
+
+We need a border for that reas"
+91,"President Obama Vetoes 9/11 Victims Bill, Setting Up Showdown With Congress",0,REAL,500,REAL,81.57,18.43,81.57,True,REAL,75.99,24.01,75.99,True,REAL,69.38,30.62,69.38,True,3,0,None,False,True,False,81.57,False,"President Obama Vetoes 9/11 Victims Bill, Setting Up Showdown With Congress President Obama today vetoed a bill that would allow survivors of the 9/11 attacks, along with victims' families, to sue the government of Saudi Arabia.
+
+“I am returning herewith without my approval S. 2040, the ‘Justice Against Sponsors of Terrorism Act’ (JASTA), which wou"
+157,2016 presidential race tightens in Florida,0,REAL,200,REAL,86.86,13.14,86.86,True,REAL,95.03,4.97,95.03,True,REAL,70.36,29.64,70.36,True,3,0,None,False,True,False,95.03,False,"2016 presidential race tightens in Florida Story highlights The campaigns of Hillary Clinton and Donald Trump are both targeting Florida
+
+It's living up to its reputation as a perennial swing state
+
+(CNN) Florida -- a perennial swing state -- is living up to its reputation ahead of the November election.
+
+A CNN/ORC poll last week found Hillary Clin"
+67,New Clinton Foundation SCANDAL Just Broke – This Is What Hillary ACTUALLY Thinks About Black People…,1,FAKE,729,FAKE,33.77,66.23,66.23,True,FAKE,13.71,86.29,86.29,True,FAKE,21.8,78.2,78.2,True,3,0,None,False,True,False,86.29,False,"New Clinton Foundation SCANDAL Just Broke – This Is What Hillary ACTUALLY Thinks About Black People… New Clinton Foundation SCANDAL Just Broke – This Is What Hillary ACTUALLY Thinks About Black People…
+
+This is just criminal and it is no surprise it involves the Clinton Health Access Initiative. Anything with ‘Clinton’ in it has to be corrupt, but "
+166,Pence gives no specifics on why Trump Foundation story is inaccurate,0,REAL,272,FAKE,48.97,51.03,51.03,False,REAL,95.87,4.13,95.87,True,REAL,95.12,4.88,95.12,True,2,1,Title only,False,False,True,95.87,False,"Pence gives no specifics on why Trump Foundation story is inaccurate Pence gives no specifics on why Trump Foundation story is inaccurate
+
+When it comes to the Trump campaign's allegations of ""inaccuracies and omissions"" against a Washington Post story, running mate Mike Pence struggled late Tuesday night to account for specific examples.
+
+Appearin"
+35,"SICK! Muslim Refugee Beats, Urinates On Pregnant Woman After Seeing What She Has ⋆ Freedom Daily",1,FAKE,459,FAKE,23.53,76.47,76.47,True,FAKE,11.89,88.11,88.11,True,FAKE,14.21,85.79,85.79,True,3,0,None,False,True,False,88.11,False,"SICK! Muslim Refugee Beats, Urinates On Pregnant Woman After Seeing What She Has ⋆ Freedom Daily 1.6k SHARES Facebook Twitter
+
+Muslim Somali asylum seeker, Abdullah, in Sundsvall, Sweden is a bastard! Abdullah is well-known by police for his multiple convictions of violent crimes, assaults and molestations. This aggressive piece of garbage has been"
+24,NYC Terrorist Ahmad Rahami Sued Police Department for ‘Religious Persecution’ in 2011! ⋆ Freedom Daily,1,FAKE,429,FAKE,32.61,67.39,67.39,True,FAKE,13.6,86.4,86.4,True,FAKE,15.25,84.75,84.75,True,3,0,None,False,True,False,86.4,False,"NYC Terrorist Ahmad Rahami Sued Police Department for ‘Religious Persecution’ in 2011! ⋆ Freedom Daily 196 SHARES Facebook Twitter
+
+For a little over a decade today’s millennials have been described as being part of the “everyone gets a trophy generation.” Effort and standards are a thing of the past, so much so that even the standard to be a victi"
+2,A Hillary Clinton Administration May be Entirely Run by a FIGUREHEAD – Eagle Rising,1,FAKE,613,FAKE,46.13,53.87,53.87,True,FAKE,16.39,83.61,83.61,True,FAKE,15.42,84.58,84.58,True,3,0,None,False,True,False,84.58,False,"A Hillary Clinton Administration May be Entirely Run by a FIGUREHEAD – Eagle Rising After collapsing just before trying to step into her van after being removed from the 9-11 ceremony in New York City, Hillary Clinton emerged from her daughter’s apartment seeming like a new person. Too new to be believed as a matter of fact, since the Hillary at Ch"
+122,Joe Biden Slams Donald Trump's Comment That Housing Crisis Was 'Good Business',0,REAL,369,REAL,90.61,9.39,90.61,True,REAL,96.66,3.34,96.66,True,REAL,96.32,3.68,96.32,True,3,0,None,False,True,False,96.66,False,"Joe Biden Slams Donald Trump's Comment That Housing Crisis Was 'Good Business' During a campaign stop in Philadelphia, Vice President Joe Biden slammed Donald Trump’s debate performance Monday night –- specifically taking umbrage with the GOP nominee's comments on the housing crisis.
+
+""This is a guy who said -- and wants to be president -- that it "
+172,The Mystery of Trump’s Man in Moscow: Carter Page,0,REAL,5468,REAL,56.37,43.63,56.37,True,FAKE,19.74,80.26,80.26,False,FAKE,26.59,73.41,73.41,False,1,2,First 256 tokens; Full article chunks,False,False,True,80.26,True,"The Mystery of Trump’s Man in Moscow: Carter Page In March, in a bold “Oh yeah?” moment during an interview with the Washington Post’s editorial board, Donald Trump took the paper’s dare and revealed, then and there, his very short list of foreign policy advisers. There were just five, though he said, “I have quite a few more.” The list was a head-"
+38,Charlotte Thugs Leaves Cop’s Body With Disgusting Thing They Did... ⋆ Freedom Daily,1,FAKE,586,FAKE,22.88,77.12,77.12,True,FAKE,9.65,90.35,90.35,True,FAKE,10.51,89.49,89.49,True,3,0,None,False,True,False,90.35,False,"Charlotte Thugs Leaves Cop’s Body With Disgusting Thing They Did... ⋆ Freedom Daily 4.3k SHARES Facebook Twitter
+
+Charlotte riots have gone mad. The idiots there turned a “peaceful protest” into a firey loot-filled war zone all because a black cop shot a black thug with a gun.
+
+Go figure. They can’t even play the race card on this one, but they’ll "
+20,CNN’s Post-Debate Rigged Poll Busted…Here Are The Real Results,1,FAKE,158,FAKE,38.15,61.85,61.85,True,FAKE,24.57,75.43,75.43,True,FAKE,24.57,75.43,75.43,True,3,0,None,False,True,False,75.43,False,"CNN’s Post-Debate Rigged Poll Busted…Here Are The Real Results We’re shocked — SHOCKED — to learn that CNN’s bias is so blatant in just about everything they do, not simply in reporting the news.
+
+First came Lester Holt’s unbelievably one-sided moderation of the debate in which he routinely press and even attacked Donald Trump’s record and answer"
+112,I Was RFK’s Speechwriter. Now I’m Voting for Trump. Here’s Why.,0,REAL,3411,FAKE,32.4,67.6,67.6,False,FAKE,42.15,57.85,57.85,False,FAKE,25.21,74.79,74.79,False,0,3,Title only; First 256 tokens; Full article chunks,True,False,False,74.79,False,"I Was RFK’s Speechwriter. Now I’m Voting for Trump. Here’s Why. I was a Democrat all my life. I came to Washington to serve President John Kennedy and Attorney General Robert Kennedy. When the president was murdered and his brother struck off on his own, I joined his Senate campaign and staff as his legislative assistant and speechwriter, until his"
+174,Obama’s team isn’t laughing at Trump anymore,0,REAL,1120,REAL,59.46,40.54,59.46,True,FAKE,36.51,63.49,63.49,False,REAL,66.18,33.82,66.18,True,2,1,First 256 tokens,False,False,True,66.18,False,"Obama’s team isn’t laughing at Trump anymore 2016 Obama’s team isn’t laughing at Trump anymore The president’s aides worry the Republican represents more of America than a fringe.
+
+Obamaworld laughed as it watched Donald Trump’s hostile takeover of the GOP. After eight years of Republican opposition, inconsistent policy demands and racialized hate "
+81,BREAKING: Steps to FORCE FBI Director Comey to Resign In Process – Hearing Decides His Fate Sept 28,1,FAKE,453,FAKE,42.73,57.27,57.27,True,FAKE,19.66,80.34,80.34,True,FAKE,16.09,83.91,83.91,True,3,0,None,False,True,False,83.91,False,"BREAKING: Steps to FORCE FBI Director Comey to Resign In Process – Hearing Decides His Fate Sept 28 BREAKING: Steps to FORCE FBI Director Comey to Resign In Process – Hearing Decides His Fate Sept 28
+
+The FBI investigation of the Hillary Clinton e-mail scandal, where they acknowledged criminal activity yet refused to charge her anyway, has ignited "
+102,Dem congressman to IRS: Audit the Trump Foundation,0,REAL,240,REAL,79.79,20.21,79.79,True,REAL,80.32,19.68,80.32,True,REAL,81.76,18.24,81.76,True,3,0,None,False,True,False,81.76,False,"Dem congressman to IRS: Audit the Trump Foundation Story highlights Trump reportedly used $258,000 from his charity to pay off settlements in a pair of lawsuits
+
+""It is important that charitable funds be used for charitable purposes,"" Sander Levin wrote to the IRS
+
+Washington (CNN) Michigan Democratic Rep. Sander Levin called on the IRS Wednesday t"

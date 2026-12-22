@@ -1,0 +1,20 @@
+TRUTHGUARD AI - VALIDATION ERROR PATTERN SUMMARY
+Validation articles: 36
+Wrong in all 3 methods: 5
+Wrong in exactly 2 methods: 5
+Wrong in exactly 1 method: 6
+Correct in all 3 methods: 20
+Prediction disagreement: 11
+Any high-confidence error (>= 80%): 3
+
+Length-group error counts:
+              articles  title_errors  first256_errors  chunk_errors
+length_group                                                       
+1-100                0             0                0             0
+101-300             11             4                3             3
+301-600             15             3                2             2
+601-1000             5             1                2             2
+1000+                5             2                4             3
+
+Note: Validation findings are exploratory and based on a small sample.
+Do not interpret confidence as calibrated probability or causal evidence.

@@ -1,0 +1,174 @@
+validation_row,method,title,actual_label,predicted_label,confidence_in_prediction_pct,real_probability_pct,fake_probability_pct,article_word_count,article_text_preview
+1,Title only,How to watch the first presidential debate,REAL,FAKE,53.99,46.01,53.99,149,"How to watch the first presidential debate Story highlights Monday night marks the first of three debates
+
+This is how you can watch it
+
+Washington (CNN) Hillary Clinton and Donald Trump will take the stage Monday night for the first presidential debate, due to be broadcast live most everywhere.
+
+It's one of the most anticipated political events of the year, and if you plan on watching it, here's what you need to know.
+
+The Commission on Presidential Debates, a bipartisan organization that manag"
+2,Title only,Donald Trump Goes Off The Deep End–May Be Unfit For Debate ‹ Opposition Report,FAKE,REAL,52.28,52.28,47.72,360,"Donald Trump Goes Off The Deep End–May Be Unfit For Debate ‹ Opposition Report 
+
+Posted by Frank Wilkenmeyer on 25 Sep 2016
+
+How can you tell when a man is so far gone that he’s obviously not fit to stand on a stage for 90 minutes? That opinion would likely differ from psychologist to psychologist, but certainly there are warning signs.
+
+Donald Trump has been running full-steam now for months. He’s constantly on the campaign trail, under the hot lights of the cameras with little time for rest. H"
+3,Title only,US: ISIS did not use mustard agent in base attack,REAL,FAKE,68.6,31.4,68.6,244,"US: ISIS did not use mustard agent in base attack Story highlights A final lab test of ISIS weapon fired on US troops tested negative for mustard agent
+
+US forces were fired on last week by ISIS, initial tests showed a chemical weapon was used
+
+Washington (CNN) The American-led military coalition against ISIS said Tuesday that a final laboratory test of the weapon ISIS fired at a US-Iraqi base in northern Iraq last week did not contain a mustard agent as earlier believed.
+
+Col. John Dorrian, a s"
+4,Title only,Details Emerge About NYC Bomb Suspect Ahmad Khan Rahami,REAL,FAKE,64.54,35.46,64.54,653,"Details Emerge About NYC Bomb Suspect Ahmad Khan Rahami As police today captured the man wanted for questioning in connection to a series of explosive devices in New York City and New Jersey, new information about him has begun to emerge.
+
+The man, Ahmad Khan Rahami, 28, was born in 1988 in Afghanistan and is a naturalized U.S. citizen, according to the FBI. He was discovered and captured in Linden, New Jersey, not far from his last known address in Elizabeth.
+
+New Jersey State Police
+
+A U.S. of"
+7,Title only,Cavuto Just Exposed Lester Holt's Lies During Debate,FAKE,REAL,51.62,51.62,48.38,387,"Cavuto Just Exposed Lester Holt's Lies During Debate Advertisement - story continues below
+
+The first presidential debate between Democrat nominee Hillary Clinton and Republican rival Donald Trump was fully of fiery exchanges between the two candidates, as well as several questionable moments.
+
+NBC’s Lester Holt, the moderator for the debate, started getting flak before the debate was over after he repeatedly interrupted Trump to “fact-check” him, except that his fact-checks were more or less wr"
+9,Title only,Obama Pushes One World Government,FAKE,REAL,79.29,79.29,20.71,202,"Obama Pushes One World Government When President Obama spoke at the United Nations he espoused the One World Government. He speaks of globalization in the fondest of terms: As if it is the do-all be-all for all the problems in the world. Also in the speech he referred to “true democracy.” If that is what he is for, then God help us.
+
+As Written By Alex Pfeiffer for Daily Caller:
+
+‘Collision of cultures’
+
+In his last address before the United Nations Tuesday, President Barack Obama acknowledged t"
+10,Title only,Charity: Clinton Foundation Distributed “Watered-Down” AIDS Drugs to Sub-Saharan Africa – Eagle Rising,FAKE,REAL,53.76,53.76,46.24,1361,"Charity: Clinton Foundation Distributed “Watered-Down” AIDS Drugs to Sub-Saharan Africa – Eagle Rising Former President Bill Clinton and his Clinton Health Access Initiative (CHAI) distributed “watered-down” HIV/AIDs drugs to patients in sub-Saharan Africa, and “likely increased” the risks of morbidity and mortality, according to a draft congressional report obtained by The Daily Caller News Foundation.
+
+The congressional report, titled,“The Clinton Foundation and The India Success Story,” was i"
+16,Title only,Donald Trump Jr. Just Pinned A Tweet So Stupid It Will Make Your Eyes Bleed ‹ Opposition Report,REAL,FAKE,60.47,39.53,60.47,535,"Donald Trump Jr. Just Pinned A Tweet So Stupid It Will Make Your Eyes Bleed ‹ Opposition Report 
+
+Posted by Frank Wilkenmeyer on 19 Sep 2016
+
+Donald Trump Jr. Is quite possibly the dumbest person ever to take to social media. In the very least, it’s a tossup between him and little brother Eric, who just yesterday made a fool of himself with his childish self-admiration for being the answer to a crossword puzzle question, along with free wifi, pushup bras and Bozo the Clown.
+
+Together, the dimwit"
+25,Title only,Pence gives no specifics on why Trump Foundation story is inaccurate,REAL,FAKE,51.03,48.97,51.03,272,"Pence gives no specifics on why Trump Foundation story is inaccurate Pence gives no specifics on why Trump Foundation story is inaccurate
+
+When it comes to the Trump campaign's allegations of ""inaccuracies and omissions"" against a Washington Post story, running mate Mike Pence struggled late Tuesday night to account for specific examples.
+
+Appearing on MSNBC's ""The 11th Hour with Brian Williams"" after an evening rally in Williamsburg, Virginia, the Indiana governor backed up the Trump campaign's"
+33,Title only,I Was RFK’s Speechwriter. Now I’m Voting for Trump. Here’s Why.,REAL,FAKE,67.6,32.4,67.6,3411,"I Was RFK’s Speechwriter. Now I’m Voting for Trump. Here’s Why. I was a Democrat all my life. I came to Washington to serve President John Kennedy and Attorney General Robert Kennedy. When the president was murdered and his brother struck off on his own, I joined his Senate campaign and staff as his legislative assistant and speechwriter, until his presidential campaign ended with his own assassination. I ran on a (losing) Democratic ticket in the New York state elections of 1970. When I was wor"
+4,First 256 tokens,Details Emerge About NYC Bomb Suspect Ahmad Khan Rahami,REAL,FAKE,60.12,39.88,60.12,653,"Details Emerge About NYC Bomb Suspect Ahmad Khan Rahami As police today captured the man wanted for questioning in connection to a series of explosive devices in New York City and New Jersey, new information about him has begun to emerge.
+
+The man, Ahmad Khan Rahami, 28, was born in 1988 in Afghanistan and is a naturalized U.S. citizen, according to the FBI. He was discovered and captured in Linden, New Jersey, not far from his last known address in Elizabeth.
+
+New Jersey State Police
+
+A U.S. of"
+7,First 256 tokens,Cavuto Just Exposed Lester Holt's Lies During Debate,FAKE,REAL,74.64,74.64,25.36,387,"Cavuto Just Exposed Lester Holt's Lies During Debate Advertisement - story continues below
+
+The first presidential debate between Democrat nominee Hillary Clinton and Republican rival Donald Trump was fully of fiery exchanges between the two candidates, as well as several questionable moments.
+
+NBC’s Lester Holt, the moderator for the debate, started getting flak before the debate was over after he repeatedly interrupted Trump to “fact-check” him, except that his fact-checks were more or less wr"
+9,First 256 tokens,Obama Pushes One World Government,FAKE,REAL,95.34,95.34,4.66,202,"Obama Pushes One World Government When President Obama spoke at the United Nations he espoused the One World Government. He speaks of globalization in the fondest of terms: As if it is the do-all be-all for all the problems in the world. Also in the speech he referred to “true democracy.” If that is what he is for, then God help us.
+
+As Written By Alex Pfeiffer for Daily Caller:
+
+‘Collision of cultures’
+
+In his last address before the United Nations Tuesday, President Barack Obama acknowledged t"
+11,First 256 tokens,Is Donald Trump qualified to be president?,REAL,FAKE,70.19,29.81,70.19,2156,"Is Donald Trump qualified to be president? Off Message Is Donald Trump qualified to be president? In the most pivotal moment of 2016, these are the questions he must answer.
+
+H.L. Mencken declared there was only one way to look at a politician — “down.”
+
+Likewise, there’s really only one way to look at the first presidential debate on Monday: as the first serious job interview for potential President Donald John Trump — an opaque candidate who has hidden behind a steel curtain of one-liners, fau"
+12,First 256 tokens,Anthony Weiner Under Federal Investigation for Alleged Sexting With a Minor,REAL,FAKE,56.85,43.15,56.85,125,"Anthony Weiner Under Federal Investigation for Alleged Sexting With a Minor The U.S. Attorney’s Office in Manhattan is investigating Anthony Weiner’s alleged sexting with a minor, according to two officials briefed on the case.
+
+An inquiry was opened, although no formal complaint has been filed. Federal officials have issued a subpoena for Weiner’s cell phone records.
+
+Federal prosecutors will not confirm nor deny the existence of an investigation, per Justice Department policy. The investigatio"
+13,First 256 tokens,Debate Commission STUNS Journalists By Siding With Trump: Fact Checking Is Out Of Bounds (VIDEO),REAL,FAKE,70.0,30.0,70.0,704,"Debate Commission STUNS Journalists By Siding With Trump: Fact Checking Is Out Of Bounds (VIDEO) 
+
+16505 SHARES SHARES FacebookTwitter GooglePinterestDiggLinkedin Reddit Stumbleupon PrintDeliciousPocketTumblr
+
+Former Senator Daniel Patrick Moynihan once said “Everyone is entitled to his own opinion, but not his own facts.” To which the head of the Commission on Presidential Debates has officially responded: “Says who?”
+
+In a stunning interview with CNN’s Reliable Sources, Janet Brown gave a baff"
+16,First 256 tokens,Donald Trump Jr. Just Pinned A Tweet So Stupid It Will Make Your Eyes Bleed ‹ Opposition Report,REAL,FAKE,88.26,11.74,88.26,535,"Donald Trump Jr. Just Pinned A Tweet So Stupid It Will Make Your Eyes Bleed ‹ Opposition Report 
+
+Posted by Frank Wilkenmeyer on 19 Sep 2016
+
+Donald Trump Jr. Is quite possibly the dumbest person ever to take to social media. In the very least, it’s a tossup between him and little brother Eric, who just yesterday made a fool of himself with his childish self-admiration for being the answer to a crossword puzzle question, along with free wifi, pushup bras and Bozo the Clown.
+
+Together, the dimwit"
+20,First 256 tokens,Hillary Thought She Won The Debate. Didn’t Expect This To Happen To Prove Her Wrong.,FAKE,REAL,68.91,68.91,31.09,296,"Hillary Thought She Won The Debate. Didn’t Expect This To Happen To Prove Her Wrong. Oh Hillary, when will you learn? You never count your chickens before they’re hatched. Also, don’t say you’ve won when you clearly didn’t.
+
+The polls are in from last night’s debate. At first glance they do not look good for Donald Trump. According to focus groups from Fox News and CNN, both had Hillary winning last night’s debate.
+
+But were those true tests of the voting pool on the whole?
+
+According to focus g"
+30,First 256 tokens,The Mystery of Trump’s Man in Moscow: Carter Page,REAL,FAKE,80.26,19.74,80.26,5468,"The Mystery of Trump’s Man in Moscow: Carter Page In March, in a bold “Oh yeah?” moment during an interview with the Washington Post’s editorial board, Donald Trump took the paper’s dare and revealed, then and there, his very short list of foreign policy advisers. There were just five, though he said, “I have quite a few more.” The list was a head-scratcher, a random assortment of obscure and questionable pundits. One of the names, offered without elaboration, was, “Carter Page, PhD.”
+
+Who?
+
+Sto"
+33,First 256 tokens,I Was RFK’s Speechwriter. Now I’m Voting for Trump. Here’s Why.,REAL,FAKE,57.85,42.15,57.85,3411,"I Was RFK’s Speechwriter. Now I’m Voting for Trump. Here’s Why. I was a Democrat all my life. I came to Washington to serve President John Kennedy and Attorney General Robert Kennedy. When the president was murdered and his brother struck off on his own, I joined his Senate campaign and staff as his legislative assistant and speechwriter, until his presidential campaign ended with his own assassination. I ran on a (losing) Democratic ticket in the New York state elections of 1970. When I was wor"
+34,First 256 tokens,Obama’s team isn’t laughing at Trump anymore,REAL,FAKE,63.49,36.51,63.49,1120,"Obama’s team isn’t laughing at Trump anymore 2016 Obama’s team isn’t laughing at Trump anymore The president’s aides worry the Republican represents more of America than a fringe.
+
+Obamaworld laughed as it watched Donald Trump’s hostile takeover of the GOP. After eight years of Republican opposition, inconsistent policy demands and racialized hate against the first black president, President Barack Obama’s aides, past and present, thought Republicans had gotten what they deserved--and more, all "
+3,Full article (chunk average),US: ISIS did not use mustard agent in base attack,REAL,FAKE,50.93,49.07,50.93,244,"US: ISIS did not use mustard agent in base attack Story highlights A final lab test of ISIS weapon fired on US troops tested negative for mustard agent
+
+US forces were fired on last week by ISIS, initial tests showed a chemical weapon was used
+
+Washington (CNN) The American-led military coalition against ISIS said Tuesday that a final laboratory test of the weapon ISIS fired at a US-Iraqi base in northern Iraq last week did not contain a mustard agent as earlier believed.
+
+Col. John Dorrian, a s"
+4,Full article (chunk average),Details Emerge About NYC Bomb Suspect Ahmad Khan Rahami,REAL,FAKE,58.79,41.21,58.79,653,"Details Emerge About NYC Bomb Suspect Ahmad Khan Rahami As police today captured the man wanted for questioning in connection to a series of explosive devices in New York City and New Jersey, new information about him has begun to emerge.
+
+The man, Ahmad Khan Rahami, 28, was born in 1988 in Afghanistan and is a naturalized U.S. citizen, according to the FBI. He was discovered and captured in Linden, New Jersey, not far from his last known address in Elizabeth.
+
+New Jersey State Police
+
+A U.S. of"
+7,Full article (chunk average),Cavuto Just Exposed Lester Holt's Lies During Debate,FAKE,REAL,66.06,66.06,33.94,387,"Cavuto Just Exposed Lester Holt's Lies During Debate Advertisement - story continues below
+
+The first presidential debate between Democrat nominee Hillary Clinton and Republican rival Donald Trump was fully of fiery exchanges between the two candidates, as well as several questionable moments.
+
+NBC’s Lester Holt, the moderator for the debate, started getting flak before the debate was over after he repeatedly interrupted Trump to “fact-check” him, except that his fact-checks were more or less wr"
+9,Full article (chunk average),Obama Pushes One World Government,FAKE,REAL,95.34,95.34,4.66,202,"Obama Pushes One World Government When President Obama spoke at the United Nations he espoused the One World Government. He speaks of globalization in the fondest of terms: As if it is the do-all be-all for all the problems in the world. Also in the speech he referred to “true democracy.” If that is what he is for, then God help us.
+
+As Written By Alex Pfeiffer for Daily Caller:
+
+‘Collision of cultures’
+
+In his last address before the United Nations Tuesday, President Barack Obama acknowledged t"
+11,Full article (chunk average),Is Donald Trump qualified to be president?,REAL,FAKE,66.46,33.54,66.46,2156,"Is Donald Trump qualified to be president? Off Message Is Donald Trump qualified to be president? In the most pivotal moment of 2016, these are the questions he must answer.
+
+H.L. Mencken declared there was only one way to look at a politician — “down.”
+
+Likewise, there’s really only one way to look at the first presidential debate on Monday: as the first serious job interview for potential President Donald John Trump — an opaque candidate who has hidden behind a steel curtain of one-liners, fau"
+12,Full article (chunk average),Anthony Weiner Under Federal Investigation for Alleged Sexting With a Minor,REAL,FAKE,56.85,43.15,56.85,125,"Anthony Weiner Under Federal Investigation for Alleged Sexting With a Minor The U.S. Attorney’s Office in Manhattan is investigating Anthony Weiner’s alleged sexting with a minor, according to two officials briefed on the case.
+
+An inquiry was opened, although no formal complaint has been filed. Federal officials have issued a subpoena for Weiner’s cell phone records.
+
+Federal prosecutors will not confirm nor deny the existence of an investigation, per Justice Department policy. The investigatio"
+13,Full article (chunk average),Debate Commission STUNS Journalists By Siding With Trump: Fact Checking Is Out Of Bounds (VIDEO),REAL,FAKE,58.02,41.98,58.02,704,"Debate Commission STUNS Journalists By Siding With Trump: Fact Checking Is Out Of Bounds (VIDEO) 
+
+16505 SHARES SHARES FacebookTwitter GooglePinterestDiggLinkedin Reddit Stumbleupon PrintDeliciousPocketTumblr
+
+Former Senator Daniel Patrick Moynihan once said “Everyone is entitled to his own opinion, but not his own facts.” To which the head of the Commission on Presidential Debates has officially responded: “Says who?”
+
+In a stunning interview with CNN’s Reliable Sources, Janet Brown gave a baff"
+16,Full article (chunk average),Donald Trump Jr. Just Pinned A Tweet So Stupid It Will Make Your Eyes Bleed ‹ Opposition Report,REAL,FAKE,87.59,12.41,87.59,535,"Donald Trump Jr. Just Pinned A Tweet So Stupid It Will Make Your Eyes Bleed ‹ Opposition Report 
+
+Posted by Frank Wilkenmeyer on 19 Sep 2016
+
+Donald Trump Jr. Is quite possibly the dumbest person ever to take to social media. In the very least, it’s a tossup between him and little brother Eric, who just yesterday made a fool of himself with his childish self-admiration for being the answer to a crossword puzzle question, along with free wifi, pushup bras and Bozo the Clown.
+
+Together, the dimwit"
+30,Full article (chunk average),The Mystery of Trump’s Man in Moscow: Carter Page,REAL,FAKE,73.41,26.59,73.41,5468,"The Mystery of Trump’s Man in Moscow: Carter Page In March, in a bold “Oh yeah?” moment during an interview with the Washington Post’s editorial board, Donald Trump took the paper’s dare and revealed, then and there, his very short list of foreign policy advisers. There were just five, though he said, “I have quite a few more.” The list was a head-scratcher, a random assortment of obscure and questionable pundits. One of the names, offered without elaboration, was, “Carter Page, PhD.”
+
+Who?
+
+Sto"
+33,Full article (chunk average),I Was RFK’s Speechwriter. Now I’m Voting for Trump. Here’s Why.,REAL,FAKE,74.79,25.21,74.79,3411,"I Was RFK’s Speechwriter. Now I’m Voting for Trump. Here’s Why. I was a Democrat all my life. I came to Washington to serve President John Kennedy and Attorney General Robert Kennedy. When the president was murdered and his brother struck off on his own, I joined his Senate campaign and staff as his legislative assistant and speechwriter, until his presidential campaign ended with his own assassination. I ran on a (losing) Democratic ticket in the New York state elections of 1970. When I was wor"
