@@ -1,8 +1,11 @@
-
 streamlit
 pandas
 numpy
-matplotlib
 torch
 transformers
 huggingface_hub
+scikit-learn
+requests
+trafilatura
+plotly
+matplotlib

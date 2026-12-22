@@ -1,15 +1,21 @@
-
 # Python
 __pycache__/
 *.py[cod]
 *.pyo
 
-# Virtual environment
+# Virtual environments
 .venv/
 venv/
 
-# Trained model - keep locally, host separately
+# Trained model (hosted on Hugging Face)
 distilbert_fake_news_model/
+
+# API secrets
+.streamlit/secrets.toml
+secrets.toml
 
 # Mac files
 .DS_Store
+
+# External research datasets and extraction logs
+datasets/external/

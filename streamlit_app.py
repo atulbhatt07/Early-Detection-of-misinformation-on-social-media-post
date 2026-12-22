@@ -4,8 +4,10 @@ from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
+import requests
 import streamlit as st
 import torch
+import trafilatura
 from transformers import (
     AutoModelForSequenceClassification,
     AutoTokenizer,
@@ -388,6 +390,42 @@ def render_hero(title: str, subtitle: str, badges: list[tuple[str, bool]] | None
 # =====================================================
 # 5. PREDICTION FUNCTION
 # =====================================================
+
+def search_google_fact_checks(query: str, page_size: int = 5) -> list[dict]:
+    """Search published fact-check reviews matching a headline or claim."""
+    api_key = st.secrets.get("GOOGLE_FACTCHECK_API_KEY", "")
+    if not api_key:
+        raise RuntimeError("Google Fact Check API key is missing. Add GOOGLE_FACTCHECK_API_KEY to .streamlit/secrets.toml.")
+
+    endpoint = "https://factchecktools.googleapis.com/v1alpha1/claims:search"
+    response = requests.get(
+        endpoint,
+        params={"query": query[:500], "key": api_key, "pageSize": page_size},
+        timeout=20,
+    )
+    response.raise_for_status()
+    return response.json().get("claims", [])
+
+
+def extract_article_from_url(url: str) -> str:
+    """Extract readable article text from a public HTTP(S) URL."""
+    from urllib.parse import urlparse
+
+    parsed = urlparse(url.strip())
+    if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+        raise ValueError("Enter a valid public article URL beginning with http:// or https://.")
+    host = parsed.hostname.lower()
+    if host in {"localhost", "127.0.0.1", "::1"} or host.endswith((".local", ".internal")):
+        raise ValueError("Local or internal URLs are not supported.")
+
+    downloaded = trafilatura.fetch_url(url.strip())
+    if not downloaded:
+        raise RuntimeError("Could not retrieve this page. The website may block extraction; paste the article text manually instead.")
+    extracted = trafilatura.extract(downloaded, include_comments=False, include_tables=False)
+    if not extracted or len(extracted.strip()) < 80:
+        raise RuntimeError("Not enough article text could be extracted. Please paste the article text manually.")
+    return extracted.strip()
+
 
 def predict_news(headline: str, article_text: str) -> tuple[str, float, float]:
     tokenizer, model = load_model()
@@ -842,113 +880,110 @@ if page == "Dashboard":
 elif page == "Detect News":
     render_hero(
         "🔍 Fake News Detection",
-        "Analyze a headline and article body using the fine-tuned DistilBERT classifier.",
-        badges=[
-            (f"Max Tokens: {MAX_LENGTH}", False),
-            (f"Device: {DEVICE.type.upper()}", True),
-        ],
+        "Analyze pasted news or extract an article from a URL, then compare the model prediction with published fact-checks.",
+        badges=[(f"Max Tokens: {MAX_LENGTH}", False), (f"Device: {DEVICE.type.upper()}", True)],
     )
 
     col_in, col_out = st.columns([1.25, 1])
-
     with col_in:
+        article_url = st.text_input("News Article URL (optional)", placeholder="https://example.com/news/article")
+        if st.button("Extract Article from URL", width="stretch", disabled=not article_url.strip()):
+            try:
+                with st.spinner("Extracting article text..."):
+                    extracted_text = extract_article_from_url(article_url)
+                st.session_state["truthguard_extracted_article"] = extracted_text
+                st.success("Article text extracted. Review it below before analysis.")
+            except Exception as e:
+                st.error(f"URL extraction failed: {e}")
+
         headline = st.text_input("News Headline", placeholder="Enter the news headline...")
         article_text = st.text_area(
             "News Article",
-            placeholder="Paste the complete news article text here...",
+            value=st.session_state.get("truthguard_extracted_article", ""),
+            placeholder="Paste the complete news article text here, or extract it from a URL above...",
             height=260,
+            key="truthguard_article_input",
         )
-
         combined_words = len(f"{headline} {article_text}".split())
         if combined_words > 0:
             note = f"Input length: **{combined_words} words**"
             if combined_words > 200:
-                note += " · Longer texts will be truncated to 256 tokens."
+                note += " · Longer texts will be truncated to 256 tokens by the model."
             st.caption(note)
-
-        analyze_clicked = st.button("Analyze News", type="primary", width="stretch")
+        analyze_clicked = st.button("Analyze News + Check Facts", type="primary", width="stretch")
 
     with col_out:
         if analyze_clicked:
             if not headline.strip() or not article_text.strip():
-                st.warning("Please enter both the headline and article text.")
+                st.warning("Please enter both the headline and article text, or extract the article from a URL and provide its headline.")
             else:
                 with st.spinner("Analyzing news using DistilBERT..."):
                     try:
                         prediction, real_score, fake_score = predict_news(headline, article_text)
-
                         verdict_class = "verdict-real" if prediction == "REAL" else "verdict-fake"
                         verdict_icon = "✅" if prediction == "REAL" else "🚨"
-                        st.markdown(
-                            f'<div class="{verdict_class}">{verdict_icon} Prediction: {prediction} NEWS</div>',
-                            unsafe_allow_html=True,
-                        )
+                        st.markdown(f'<div class="{verdict_class}">{verdict_icon} Model Prediction: {prediction} NEWS</div>', unsafe_allow_html=True)
 
                         if HAS_PLOTLY:
-                            fig_gauge = go.Figure(
-                                go.Indicator(
-                                    mode="gauge+number",
-                                    value=fake_score,
-                                    number={"suffix": "%", "font": {"size": 34, "color": "#f8fafc"}},
-                                    title={"text": "Model Fake Probability", "font": {"size": 14, "color": "#94a3b8"}},
-                                    gauge={
-                                        "axis": {"range": [0, 100], "tickcolor": "#64748b"},
-                                        "bar": {"color": COLORS["FAKE"] if prediction == "FAKE" else COLORS["REAL"]},
-                                        "bgcolor": "#1e293b",
-                                        "borderwidth": 0,
-                                        "steps": [
-                                            {"range": [0, 35], "color": "rgba(16, 185, 129, 0.2)"},
-                                            {"range": [35, 65], "color": "rgba(245, 158, 11, 0.2)"},
-                                            {"range": [65, 100], "color": "rgba(239, 68, 68, 0.2)"},
-                                        ],
-                                    },
-                                )
-                            )
+                            fig_gauge = go.Figure(go.Indicator(
+                                mode="gauge+number", value=fake_score,
+                                number={"suffix": "%", "font": {"size": 34, "color": "#f8fafc"}},
+                                title={"text": "Model Fake Probability", "font": {"size": 14, "color": "#94a3b8"}},
+                                gauge={"axis": {"range": [0, 100], "tickcolor": "#64748b"},
+                                       "bar": {"color": COLORS["FAKE"] if prediction == "FAKE" else COLORS["REAL"]},
+                                       "bgcolor": "#1e293b", "borderwidth": 0,
+                                       "steps": [{"range": [0, 35], "color": "rgba(16, 185, 129, 0.2)"},
+                                                 {"range": [35, 65], "color": "rgba(245, 158, 11, 0.2)"},
+                                                 {"range": [65, 100], "color": "rgba(239, 68, 68, 0.2)"}]},
+                            ))
                             style_plotly(fig_gauge, height=230)
                             fig_gauge.update_layout(margin=dict(l=24, r=24, t=42, b=10))
                             st.plotly_chart(fig_gauge, width="stretch", config={"displayModeBar": False})
                         else:
-                            results = pd.DataFrame(
-                                {"Category": ["REAL", "FAKE"], "Score": [real_score, fake_score]}
-                            )
+                            results = pd.DataFrame({"Category": ["REAL", "FAKE"], "Score": [real_score, fake_score]})
                             st.bar_chart(results.set_index("Category"), y="Score", width="stretch")
 
                         m1, m2 = st.columns(2)
-                        with m1:
-                            st.metric("Real Score", f"{real_score:.2f}%")
-                        with m2:
-                            st.metric("Fake Score", f"{fake_score:.2f}%")
+                        m1.metric("Real Score", f"{real_score:.2f}%")
+                        m2.metric("Fake Score", f"{fake_score:.2f}%")
+                        st.caption("Model scores are learned-pattern estimates, not proof that a claim is true or false.")
 
-                        st.caption(
-                            "These scores represent the model's probability output, "
-                            "not independent fact-checking or proof of truth."
-                        )
+                        st.subheader("External Fact-Check Results")
+                        with st.spinner("Searching published fact-checks..."):
+                            try:
+                                claims = search_google_fact_checks(headline.strip())
+                                if claims:
+                                    for claim in claims:
+                                        st.markdown(f"**Claim:** {claim.get('text', 'Claim text unavailable')}")
+                                        reviews = claim.get("claimReview", [])
+                                        for review in reviews:
+                                            publisher = review.get("publisher", {}).get("name", "Publisher not provided")
+                                            rating = review.get("textualRating", "Rating not provided")
+                                            review_url = review.get("url", "")
+                                            st.write(f"**Publisher:** {publisher}")
+                                            st.write(f"**Published rating:** {rating}")
+                                            if review_url:
+                                                st.markdown(f"[Read original fact-check]({review_url})")
+                                        st.divider()
+                                else:
+                                    st.info("No matching published fact-check was found. This does not mean the news is true.")
+                            except Exception as e:
+                                st.warning(f"Fact-check search could not be completed: {e}")
 
-                        st.session_state.history.append(
-                            {
-                                "Headline": headline.strip(),
-                                "Prediction": prediction,
-                                "Real Score (%)": round(real_score, 2),
-                                "Fake Score (%)": round(fake_score, 2),
-                                "Date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-                            }
-                        )
+                        st.warning("Interpretation: the DistilBERT result and external fact-checks are separate evidence sources. A matching fact-check should be checked for claim similarity, date and context; no match is not proof of truth.")
+                        st.session_state.history.append({
+                            "Headline": headline.strip(), "Prediction": prediction,
+                            "Real Score (%)": round(real_score, 2), "Fake Score (%)": round(fake_score, 2),
+                            "Date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                        })
                     except Exception as e:
                         st.error(f"Prediction failed: {e}")
         else:
-            st.markdown(
-                """
-                <div class="panel-card" style="text-align:center; padding: 3rem 1.5rem;">
-                    <div style="font-size:2.4rem; margin-bottom:0.5rem;">🛡️</div>
-                    <div class="section-heading">Ready to Analyze</div>
-                    <div class="section-caption">
-                        Enter a headline and article on the left, then click <b>Analyze News</b>
-                        to view the model verdict and confidence scores.
-                    </div>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
+            st.markdown("""<div class="panel-card" style="text-align:center; padding: 3rem 1.5rem;">
+                <div style="font-size:2.4rem; margin-bottom:0.5rem;">🛡️</div>
+                <div class="section-heading">Ready to Analyze</div>
+                <div class="section-caption">Enter a headline and article, or extract an article from a URL, then click <b>Analyze News + Check Facts</b>.</div>
+            </div>""", unsafe_allow_html=True)
 
     if st.session_state.history:
         st.divider()
@@ -959,12 +994,7 @@ elif page == "Detect News":
             if st.button("Clear History", width="stretch"):
                 st.session_state.history = []
                 st.rerun()
-
-        st.dataframe(
-            pd.DataFrame(st.session_state.history).iloc[::-1],
-            width="stretch",
-            hide_index=True,
-        )
+        st.dataframe(pd.DataFrame(st.session_state.history).iloc[::-1], width="stretch", hide_index=True)
 
 
 # =====================================================
