@@ -392,19 +392,81 @@ def render_hero(title: str, subtitle: str, badges: list[tuple[str, bool]] | None
 # =====================================================
 
 def search_google_fact_checks(query: str, page_size: int = 5) -> list[dict]:
-    """Search published fact-check reviews matching a headline or claim."""
+    """Search Google's published ClaimReview records for a concise claim/headline."""
     api_key = st.secrets.get("GOOGLE_FACTCHECK_API_KEY", "")
     if not api_key:
-        raise RuntimeError("Google Fact Check API key is missing. Add GOOGLE_FACTCHECK_API_KEY to .streamlit/secrets.toml.")
+        raise RuntimeError("Google Fact Check API key is not configured in Streamlit Secrets.")
 
     endpoint = "https://factchecktools.googleapis.com/v1alpha1/claims:search"
     response = requests.get(
         endpoint,
-        params={"query": query[:500], "key": api_key, "pageSize": page_size},
+        params={
+            "query": query[:500],
+            "key": api_key,
+            "pageSize": page_size,
+            "languageCode": "en",
+        },
         timeout=20,
     )
+
+    if response.status_code == 403:
+        raise RuntimeError(
+            "Google rejected the API request. Check that Fact Check Tools API is enabled "
+            "for the Google Cloud project and that this API key is valid."
+        )
+    if response.status_code == 429:
+        raise RuntimeError("Google Fact Check API quota/rate limit reached. Please try again later.")
     response.raise_for_status()
     return response.json().get("claims", [])
+
+
+def render_fact_check_results(claims: list[dict]) -> None:
+    """Render sourced fact-check reviews without treating no-match as a truth verdict."""
+    st.subheader("Published Fact-Check Evidence")
+
+    if not claims:
+        st.info(
+            "Fact-check search completed. No closely matching published review was returned "
+            "for this headline. This is not a verdict on whether the article is true or false."
+        )
+        return
+
+    rendered = 0
+    for claim in claims:
+        claim_text = claim.get("text", "Claim text unavailable")
+        claim_date = claim.get("claimDate", "")
+        reviews = claim.get("claimReview", []) or []
+
+        for review in reviews:
+            publisher_data = review.get("publisher", {}) or {}
+            publisher = publisher_data.get("name", "Unknown publisher")
+            rating = review.get("textualRating", "Rating not provided")
+            review_title = review.get("title", "Published fact-check review")
+            review_url = review.get("url", "")
+            review_date = review.get("reviewDate", "")
+
+            with st.container(border=True):
+                st.markdown(f"**{review_title}**")
+                st.markdown(f"**Published rating:** {rating}")
+                st.caption(
+                    f"Publisher: {publisher}"
+                    + (f" · Review date: {review_date}" if review_date else "")
+                    + (f" · Claim date: {claim_date}" if claim_date else "")
+                )
+                st.write(f"Claim reviewed: {claim_text}")
+                if review_url:
+                    st.markdown(f"[Read the original fact-check]({review_url})")
+            rendered += 1
+
+    if rendered == 0:
+        st.info(
+            "The API returned claim records, but no review details were included. "
+            "Try a shorter or more specific headline."
+        )
+    st.caption(
+        "Fact-check ratings are the reviewing publisher's assessment. Compare the exact claim, "
+        "publication date and context before applying a rating to the full article."
+    )
 
 
 def extract_article_from_url(url: str) -> str:
@@ -880,7 +942,7 @@ if page == "Dashboard":
 elif page == "Detect News":
     render_hero(
         "🔍 Fake News Detection",
-        "Analyze pasted news or extract an article from a URL, then compare the model prediction with published fact-checks.",
+        "Analyze an article with DistilBERT and search published fact-check reviews for its headline.",
         badges=[(f"Max Tokens: {MAX_LENGTH}", False), (f"Device: {DEVICE.type.upper()}", True)],
     )
 
@@ -947,6 +1009,19 @@ elif page == "Detect News":
                         m1.metric("Real Score", f"{real_score:.2f}%")
                         m2.metric("Fake Score", f"{fake_score:.2f}%")
                         st.caption("Model scores are learned-pattern estimates, not proof that a claim is true or false.")
+
+                        # Search external published fact-checks using the headline.
+                        # This evidence is separate from the DistilBERT classification.
+                        with st.spinner("Searching published fact-check reviews..."):
+                            try:
+                                fact_check_claims = search_google_fact_checks(headline.strip(), page_size=5)
+                                render_fact_check_results(fact_check_claims)
+                            except requests.exceptions.Timeout:
+                                st.info("Fact-check search timed out. The AI prediction above is still available.")
+                            except requests.exceptions.RequestException:
+                                st.info("Fact-check search is temporarily unavailable. The AI prediction above is still available.")
+                            except RuntimeError as api_error:
+                                st.info(f"Fact-check search could not be completed: {api_error}")
 
                         st.session_state.history.append({
                             "Headline": headline.strip(), "Prediction": prediction,
