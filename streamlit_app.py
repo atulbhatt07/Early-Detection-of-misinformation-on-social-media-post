@@ -422,12 +422,11 @@ def search_google_fact_checks(query: str, page_size: int = 5) -> list[dict]:
 
 def render_fact_check_results(claims: list[dict]) -> None:
     """Render sourced fact-check reviews without treating no-match as a truth verdict."""
-    st.subheader("Published Fact-Check Evidence")
+    st.subheader("External Fact-Check Sources")
 
     if not claims:
         st.info(
-            "Fact-check search completed. No closely matching published review was returned "
-            "for this headline. This is not a verdict on whether the article is true or false."
+            "No matching published fact-check was found. The article remains unverified by this search."
         )
         return
 
@@ -982,15 +981,34 @@ elif page == "Detect News":
                 with st.spinner("Analyzing news using DistilBERT..."):
                     try:
                         prediction, real_score, fake_score = predict_news(headline, article_text)
-                        verdict_class = "verdict-real" if prediction == "REAL" else "verdict-fake"
-                        verdict_icon = "✅" if prediction == "REAL" else "🚨"
-                        st.markdown(f'<div class="{verdict_class}">{verdict_icon} Model Prediction: {prediction} NEWS</div>', unsafe_allow_html=True)
+                        # These are model scores, not calibrated probabilities or verified truth labels.
+                        if fake_score >= 65:
+                            assessment = "Elevated misinformation signals"
+                            assessment_detail = "The model detected patterns associated with its FAKE training examples. Verify the claims before sharing."
+                            verdict_class = "verdict-fake"
+                            verdict_icon = "⚠️"
+                        elif fake_score <= 35:
+                            assessment = "Lower misinformation signals"
+                            assessment_detail = "The model detected fewer patterns associated with its FAKE training examples. This is not proof that the article is accurate."
+                            verdict_class = "verdict-real"
+                            verdict_icon = "ℹ️"
+                        else:
+                            assessment = "Inconclusive — manual verification recommended"
+                            assessment_detail = "The model score is in the middle range, so it cannot provide a clear screening signal."
+                            verdict_class = "verdict-real"
+                            verdict_icon = "🔎"
+
+                        st.markdown(
+                            f'<div class="{verdict_class}">{verdict_icon} AI Screening: {assessment}</div>',
+                            unsafe_allow_html=True,
+                        )
+                        st.caption(assessment_detail)
 
                         if HAS_PLOTLY:
                             fig_gauge = go.Figure(go.Indicator(
                                 mode="gauge+number", value=fake_score,
                                 number={"suffix": "%", "font": {"size": 34, "color": "#f8fafc"}},
-                                title={"text": "Model Fake Probability", "font": {"size": 14, "color": "#94a3b8"}},
+                                title={"text": "Misinformation signal score (model output)", "font": {"size": 14, "color": "#94a3b8"}},
                                 gauge={"axis": {"range": [0, 100], "tickcolor": "#64748b"},
                                        "bar": {"color": COLORS["FAKE"] if prediction == "FAKE" else COLORS["REAL"]},
                                        "bgcolor": "#1e293b", "borderwidth": 0,
