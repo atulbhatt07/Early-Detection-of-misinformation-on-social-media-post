@@ -910,7 +910,7 @@ elif page == "Detect News":
             if combined_words > 200:
                 note += " · Longer texts will be truncated to 256 tokens by the model."
             st.caption(note)
-        analyze_clicked = st.button("Analyze News + Check Facts", type="primary", width="stretch")
+        analyze_clicked = st.button("Analyze News", type="primary", width="stretch")
 
     with col_out:
         if analyze_clicked:
@@ -948,29 +948,6 @@ elif page == "Detect News":
                         m2.metric("Fake Score", f"{fake_score:.2f}%")
                         st.caption("Model scores are learned-pattern estimates, not proof that a claim is true or false.")
 
-                        st.subheader("External Fact-Check Results")
-                        with st.spinner("Searching published fact-checks..."):
-                            try:
-                                claims = search_google_fact_checks(headline.strip())
-                                if claims:
-                                    for claim in claims:
-                                        st.markdown(f"**Claim:** {claim.get('text', 'Claim text unavailable')}")
-                                        reviews = claim.get("claimReview", [])
-                                        for review in reviews:
-                                            publisher = review.get("publisher", {}).get("name", "Publisher not provided")
-                                            rating = review.get("textualRating", "Rating not provided")
-                                            review_url = review.get("url", "")
-                                            st.write(f"**Publisher:** {publisher}")
-                                            st.write(f"**Published rating:** {rating}")
-                                            if review_url:
-                                                st.markdown(f"[Read original fact-check]({review_url})")
-                                        st.divider()
-                                else:
-                                    st.info("No matching published fact-check was found. This does not mean the news is true.")
-                            except Exception as e:
-                                st.warning(f"Fact-check search could not be completed: {e}")
-
-                        st.warning("Interpretation: the DistilBERT result and external fact-checks are separate evidence sources. A matching fact-check should be checked for claim similarity, date and context; no match is not proof of truth.")
                         st.session_state.history.append({
                             "Headline": headline.strip(), "Prediction": prediction,
                             "Real Score (%)": round(real_score, 2), "Fake Score (%)": round(fake_score, 2),
@@ -982,7 +959,7 @@ elif page == "Detect News":
             st.markdown("""<div class="panel-card" style="text-align:center; padding: 3rem 1.5rem;">
                 <div style="font-size:2.4rem; margin-bottom:0.5rem;">🛡️</div>
                 <div class="section-heading">Ready to Analyze</div>
-                <div class="section-caption">Enter a headline and article, or extract an article from a URL, then click <b>Analyze News + Check Facts</b>.</div>
+                <div class="section-caption">Enter a headline and article, or extract an article from a URL, then click <b>Analyze News</b>.</div>
             </div>""", unsafe_allow_html=True)
 
     if st.session_state.history:
